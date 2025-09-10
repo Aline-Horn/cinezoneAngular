@@ -1,0 +1,93 @@
+
+
+<!-- Name -->
+<form novalidate (ngSubmit)="registerForm.valid && register()" #registerForm="ngForm">
+  <!-- novalidate permet d'empecher le rechargement de la page -->
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input
+      type="text"
+      class="form-control"
+      name="name"
+      [(ngModel)]="credentials.name"
+      #nameRef="ngModel"
+      required
+      placeholder="Enter your name"
+    />
+
+    <!-- on affiche l'erreur que si l'input a été touché-->
+    @if(nameRef.touched && nameRef.errors){ @if(nameRef.errors['required'] ||
+    nameRef.errors['name']){
+    <div class="alert alert-danger">Enter your name</div>
+    } }
+  </div>
+
+  <!-- Email -->
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input
+      type="email"
+      class="form-control"
+      name="email"
+      [(ngModel)]="credentials.email"
+      #emailRef="ngModel"
+      required
+      email
+      placeholder="tata@tata.fr"
+    />
+
+    <!-- on affiche l'erreur que si l'input a été touché-->
+    @if(emailRef.touched && emailRef.errors){ @if(emailRef.errors['required'] ||
+    emailRef.errors['email']){
+    <div class="alert alert-danger">Please enter a valid email</div>
+    } }
+  </div>
+
+  <!-- Password -->
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input
+      type="password"
+      class="form-control"
+      name="password"
+      [(ngModel)]="credentials.password"
+      #passwordRef="ngModel"
+      required
+      minlength="10"
+    />
+
+    <!-- on affiche l'erreur que si l'input a été touché-->
+    @if(passwordRef.touched && passwordRef.errors){ @if(passwordRef.errors['required']){
+    <div class="alert alert-danger">Please enter a valid password</div>
+    } @if(passwordRef.errors['minlength']){
+    <div class="alert alert-danger">Password must contain at least 10 characters</div>
+    } }
+  </div>
+
+  <!-- Confirm password -->
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Confirm password</label>
+    <input
+      type="password"
+      class="form-control"
+      name="confirmPassword"
+      [(ngModel)]="confirmPassword"
+      #confirmRef="ngModel"
+      required
+      minlength="10"
+    />
+
+    <!-- on affiche l'erreur que si l'input a été touché-->
+    @if(confirmRef.touched && confirmPassword && confirmPassword !== credentials.password){
+    <div class="alert alert-danger">Password incorrect</div>
+    }
+  </div>
+
+  <!-- Submit -->
+  <button type="submit" class="btn btn-primary">Submit</button>
+  <!-- Ou se connecter -->
+  <a [routerLink]="['/login']" class="btn btn-link">Do you have a account? Click here to login !</a>
+</form>

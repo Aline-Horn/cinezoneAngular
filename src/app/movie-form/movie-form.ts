@@ -1,0 +1,103 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
+import { Movie } from '../common/movie.interface';
+import { MoviesService } from '../common/movies-service';
+import { ToastrService } from 'ngx-toastr';
+
+@Component({
+  selector: 'app-movie-form',
+  imports: [FormsModule,RouterLink],
+  templateUrl: './movie-form.html',
+  styleUrl: './movie-form.css'
+})
+export class MovieForm {
+movie: Movie = {
+    title: '',
+    director: '',
+    release_year: 0, 
+    rating: 0,
+    category_id: 1,
+};
+
+isEditing: boolean = false;
+
+  constructor(
+    private movieService: MoviesService,
+    private toastr: ToastrService,
+    private routeur: Router,
+    private activatedRoute: ActivatedRoute
+  ) {}
+
+  ngOnInit(): void {
+    // on récupère le service qui donne accès au param de l'url
+    this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+      // dans la liste de mes param, il faut récupèrer l'id et je le convertir en number (de base, c'est un string)
+      const id = Number(params.get('id'));
+      // Si l'id existe
+      if (id) {
+        this.isEditing = true;
+        // récupérer un movie
+        this.movieService.getMovie(id).subscribe({
+          next: (movie) => {
+            this.movie = movie;
+          },
+          error: () => {
+            this.toastr.error('Movie impossible to recover');
+            // rediriger vers la liste des movies
+            this.routeur.navigate(['/']);
+       },
+        });
+      }
+    });
+  }
+
+  onSubmit(): void {
+    // s'il ya un identifiant, je suis en update
+    if (this.movie.id) {
+      this.updateMovie();
+    } else {
+      this.createMovie();
+    }
+  }
+
+  createMovie(): void {
+    this.movieService.createMovie(this.movie).subscribe({
+      next: () => {
+        // On prévient l'utilisateur
+        this.toastr.success('Movie added !');
+        // on redirige vers la liste des articles
+        this.routeur.navigate(['/']);
+      },
+      error: (err) => {
+        console.error(err);
+        // TODO : gérer les différentes erreurs
+        // Si erreur de backend (500), on a juste à dire à l'utilisateur qu'il ya un pépin, on ne peut pas accéder à sa demande.
+        // On peut avoir un problème de validation des données cotés serveur
+        this.toastr.error("Error creating the movie.");
+        this.routeur.navigate(['/']);
+      },
+    });
+  }
+
+  updateMovie(): void {
+    this.movieService.updateMovie(this.movie.id!, this.movie).subscribe({
+      next: () => {
+        // On prévient l'utilisateur
+        this.toastr.success('Movie edited with success !');
+        // on redirige vers la liste des movies
+        this.routeur.navigate(['/']);
+        },
+      error: (err) => {
+        console.error(err);
+        // TODO : gérer les différentes erreurs
+        // Si erreur de backend (500), on a juste à dire à l'utilisateur qu'il ya un pépin, on ne peut pas accéder à sa demande.
+        // On peut avoir un problème de validation des données cotés serveur
+        this.toastr.error("Error while editing the movie");
+        this.routeur.navigate(['/']);
+      },
+    });
+  }
+
+ 
+}

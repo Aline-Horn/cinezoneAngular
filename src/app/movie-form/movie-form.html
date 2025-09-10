@@ -1,0 +1,80 @@
+<div class="container mt-4">
+  <h2 class="mb-4">
+    {{ isEditing ? "Editing a movie" : "Add a movie" }}
+  </h2>
+  <form
+    class="row g-3"
+    #movieForm="ngForm"
+    novalidate
+    (ngSubmit)="movieForm.valid && onSubmit()"
+  >
+    <div class="col">
+      <label for="title" class="form-label">Title</label>
+      <input
+        [(ngModel)]="movie.title"
+        type="text"
+        class="form-control"
+        id="title"
+        #titleCtrl="ngModel"
+        name="title"
+        required
+      />
+      @if(titleCtrl.errors && (titleCtrl.touched || movieForm.submitted)) {
+      <div class="alert alert-danger">Title is required</div>
+      }
+    </div>
+    <div class="col">
+      <label for="director" class="form-label">Director</label>
+      <input
+        [(ngModel)]="movie.director"
+        type="text"
+        class="form-control"
+        id="title"
+        #directorCtrl="ngModel"
+        name="director"
+        required
+      />
+      @if(directorCtrl.errors && (directorCtrl.touched || movieForm.submitted)) {
+      <div class="alert alert-danger">Director is required</div>
+      }
+    </div>
+
+    <div class="col">
+      <label for="releaseYear" class="form-label">Release year</label>
+      <input
+        [(ngModel)]="movie.release_year"
+        type="text"
+        class="form-control"
+        id="releaseYear"
+        #releaseYearCtrl="ngModel"
+        name="releaseYear"
+        required
+      />
+      @if(releaseYearCtrl.errors && (releaseYearCtrl.touched || movieForm.submitted)) {
+      <div class="alert alert-danger">Release year is required</div>
+      }
+    </div>
+    <div class="col">
+      <label for="rating" class="form-label">Rating</label>
+      <input
+        [(ngModel)]="movie.rating"
+        type="text"
+        class="form-control"
+        id="rating"
+        #ratingCtrl="ngModel"
+        name="rating"
+        required
+      />
+      @if(ratingCtrl.errors && (ratingCtrl.touched || movieForm.submitted)) {
+      <div class="alert alert-danger">Rating is required</div>
+      }
+    </div>
+  
+    <div class="col-12">
+      <button class="btn btn-primary m-1" type="submit">
+        {{ isEditing ? 'Modify' : 'Add' }}
+      </button>
+      <a [routerLink]="['/']" class="btn btn-secondary m-1">Cancel</a>
+    </div>
+  </form>
+</div>
