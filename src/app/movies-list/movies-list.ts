@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Movie } from '../common/movie.interface';
 import { MoviesService } from '../common/movies-service';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../common/auth-service';
 
 @Component({
   selector: 'app-movies-list',
@@ -13,36 +14,38 @@ import { ToastrService } from 'ngx-toastr';
 export class MoviesList {
   movies!: Movie[]; //Il s'agit une variable appelée « movies », qui sera un tableau de films; « ! » (non nulle) signifie que l'initialisation commencera ultérieurement. En d'autres termes, il n'est pas nécessaire d'attribuer une valeur au moment de la déclaration, mais cela garantit que la variable sera renseignée ultérieurement (ngOnInit).
   errorMessage = '';
-  deletedMovies:number[] = []; //stocke les identifiants des films déjà supprimés; ce qui permet de masquer ces éléments à l'écran (en utilisant @if (!deletedMovies.includes(movie.id!)) dans le movies.list.html.
+  deletedMovies: number[] = []; //stocke les identifiants des films déjà supprimés; ce qui permet de masquer ces éléments à l'écran (en utilisant @if (!deletedMovies.includes(movie.id!)) dans le movies.list.html.
 
-
-  constructor(private moviesService: MoviesService,
-    private toastr: ToastrService //messages rapides (toasts) à l'utilisateur (succès ou l'erreur); il faut faire dans le terminal npm install ngx-toastr; npm install @angular/animations
-
+  constructor(
+    private moviesService: MoviesService,
+    private toastr: ToastrService, //messages rapides (toasts) à l'utilisateur (succès ou l'erreur); il faut faire dans le terminal npm install ngx-toastr; npm install @angular/animations
+    public authService: AuthService,
   ) {} //Angular injecte le service MoviesService à l'intérieur du composant.
 
-  ngOnInit(): void { // Les données sont chargées (appel d'API, préparation de listes, etc.). Angular appelle automatiquement cette méthode a partir de la création et de l'initialisation du composant.
-    this.moviesService.getMovies().subscribe({ //getMovies() renvoie un Observable<Movie[]> qui émet la liste des films provenant du backend; 'subscribe' signifie : « lorsque la réponse arrive, exécutez cette fonction ici ».
-      next: (data) => (this.movies = data), //au moment que la réponse de l'API arrive, le tableau de films du composant reçoit les films; 
-      error: (err) => { 
-        this.toastr.error('Error server') //s'il y a une erreur (API ne marche pas), un toast d'erreur apparaît.
-      }
+  ngOnInit(): void {
+    // Les données sont chargées (appel d'API, préparation de listes, etc.). Angular appelle automatiquement cette méthode a partir de la création et de l'initialisation du composant.
+    this.moviesService.getMovies().subscribe({
+      //getMovies() renvoie un Observable<Movie[]> qui émet la liste des films provenant du backend; 'subscribe' signifie : « lorsque la réponse arrive, exécutez cette fonction ici ».
+      next: (data) => (this.movies = data), //au moment que la réponse de l'API arrive, le tableau de films du composant reçoit les films;
+      error: (err) => {
+        this.toastr.error('Error server'); //s'il y a une erreur (API ne marche pas), un toast d'erreur apparaît.
+      },
     });
-
   }
-//fonction delete
-deleteMovie(id:number):void { //reçoit l'ID du film que l'utilisateur a cliqué pour la supprimer.
-  if (confirm ())
-this.moviesService.deleteMovie(id).subscribe({ //appelle l'API backend pour supprimer le film avec cet identifiant.
-  next:() => {
-    //on ajoute l´identifiant movie à la liste des movies supprimés
-    this.deletedMovies.push(id);
-    this.toastr.success('The movie was deleted');  
-  }, 
-    error: () => {
-          this.toastr.error("Error deleting movie.");
+  //fonction delete
+  deleteMovie(id: number): void {
+    //reçoit l'ID du film que l'utilisateur a cliqué pour la supprimer.
+    if (confirm())
+      this.moviesService.deleteMovie(id).subscribe({
+        //appelle l'API backend pour supprimer le film avec cet identifiant.
+        next: () => {
+          //on ajoute l´identifiant movie à la liste des movies supprimés
+          this.deletedMovies.push(id);
+          this.toastr.success('The movie was deleted');
+        },
+        error: () => {
+          this.toastr.error('Error deleting movie.');
+        },
+      });
   }
-})
-}
-
 }
