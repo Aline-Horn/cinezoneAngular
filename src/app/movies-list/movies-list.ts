@@ -19,8 +19,17 @@ export class MoviesList {
   constructor(
     private moviesService: MoviesService,
     private toastr: ToastrService, //messages rapides (toasts) à l'utilisateur (succès ou l'erreur); il faut faire dans le terminal npm install ngx-toastr; npm install @angular/animations
-    public authService: AuthService,
+    public authService: AuthService
   ) {} //Angular injecte le service MoviesService à l'intérieur du composant.
+
+  categoryId: number | null = null; //La variable categoryId peut stocker un nombre (l'identifiant d'une catégorie) ou la valeur null;
+  categories: { [id: number]: string } = {
+    1: 'Romance',
+    2: 'Drame',
+    3: 'Comédie',
+    4: 'Thriller',
+    5: 'Science-fiction',
+  };
 
   ngOnInit(): void {
     // Les données sont chargées (appel d'API, préparation de listes, etc.). Angular appelle automatiquement cette méthode a partir de la création et de l'initialisation du composant.
@@ -48,4 +57,5 @@ export class MoviesList {
         },
       });
   }
+  
 }

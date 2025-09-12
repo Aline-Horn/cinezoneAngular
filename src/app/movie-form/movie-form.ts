@@ -7,20 +7,28 @@ import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-movie-form',
-  imports: [FormsModule,RouterLink],
+  imports: [FormsModule, RouterLink],
   templateUrl: './movie-form.html',
-  styleUrl: './movie-form.css'
+  styleUrl: './movie-form.css',
 })
 export class MovieForm {
-movie: Movie = {
+  movie: Movie = {
     title: '',
     director: '',
-    release_year: 0, 
+    release_year: 0,
     rating: 0,
-    category_id: 1,
-};
+    category_id: 0,
+  };
 
-isEditing: boolean = false;
+  categories = [
+    { id: 1, label: 'Romance' },
+    { id: 2, label: 'Drame' },
+    { id: 3, label: 'Comédie' },
+    { id: 4, label: 'Thriller' },
+    { id: 5, label: 'Science fiction' },
+  ];
+
+  isEditing: boolean = false; //indique si le formulaire est en mode édition (vrai) ou en mode création (faux).
 
   constructor(
     private movieService: MoviesService,
@@ -46,7 +54,7 @@ isEditing: boolean = false;
             this.toastr.error('Movie impossible to recover');
             // rediriger vers la liste des movies
             this.routeur.navigate(['/']);
-       },
+          },
         });
       }
     });
@@ -67,14 +75,14 @@ isEditing: boolean = false;
         // On prévient l'utilisateur
         this.toastr.success('Movie added !');
         // on redirige vers la liste des articles
-        this.routeur.navigate(['/']);
+        this.routeur.navigate(['/movies']);
       },
       error: (err) => {
         console.error(err);
         // TODO : gérer les différentes erreurs
         // Si erreur de backend (500), on a juste à dire à l'utilisateur qu'il ya un pépin, on ne peut pas accéder à sa demande.
         // On peut avoir un problème de validation des données cotés serveur
-        this.toastr.error("Error creating the movie.");
+        this.toastr.error('Error creating the movie.');
         this.routeur.navigate(['/']);
       },
     });
@@ -87,17 +95,15 @@ isEditing: boolean = false;
         this.toastr.success('Movie edited with success !');
         // on redirige vers la liste des movies
         this.routeur.navigate(['/']);
-        },
+      },
       error: (err) => {
         console.error(err);
         // TODO : gérer les différentes erreurs
         // Si erreur de backend (500), on a juste à dire à l'utilisateur qu'il ya un pépin, on ne peut pas accéder à sa demande.
         // On peut avoir un problème de validation des données cotés serveur
-        this.toastr.error("Error while editing the movie");
+        this.toastr.error('Error while editing the movie');
         this.routeur.navigate(['/']);
       },
     });
   }
-
- 
 }

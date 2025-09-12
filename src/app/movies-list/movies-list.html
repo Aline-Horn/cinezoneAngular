@@ -24,6 +24,17 @@
       <span>
         <strong>{{ movie.title }}</strong>
         <small class="text-muted">({{ movie.release_year }})</small>
+
+        <!-- Rating -->
+        <small class="text-muted">
+          <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />
+          ({{ movie.rating }})
+        </small>
+
+        <!-- Categorie -->
+        <span class="badge bg-info ms-2">
+          {{ categories[movie.category_id] || 'Unknown' }}
+        </span>
       </span>
 
       <div class="btn-group">
