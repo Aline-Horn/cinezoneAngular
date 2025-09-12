@@ -2,7 +2,7 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
 
-# About the project
+## About the project
 
 Built using **Angular** for the frontend and **Express + MySQL** for the backend.
 The main goals of this project are to develop an application that allows: ✅ Displaying a list of movies ✅ Viewing movie details ✅ Adding new movies ✅ Modifying existing movies ✅Deleting movies ✅ Managing authentication (login + logout) ✅ Securing certain pages
