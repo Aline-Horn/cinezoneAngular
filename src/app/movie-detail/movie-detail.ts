@@ -17,6 +17,15 @@ export class MovieDetail {
     private toastr: ToastrService
   ) {}
 
+   categoryId: number | null = null; //La variable categoryId peut stocker un nombre (l'identifiant d'une catégorie) ou la valeur null;
+  categories: { [id: number]: string } = {
+    1: 'Romance',
+    2: 'Drame',
+    3: 'Comédie',
+    4: 'Thriller',
+    5: 'Science-fiction',
+  };
+
   loading = false;
   movie: Movie | null = null;
 

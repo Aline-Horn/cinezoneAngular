@@ -1,13 +1,10 @@
 <div class="container mt-4">
   <h2 class="mb-4">
-    {{ isEditing ? "Editing a movie" : "Add a movie" }}
+    {{ isEditing ? 'Editing a movie' : 'Add a movie' }}
   </h2>
-  <form
-    class="row g-3"
-    #movieForm="ngForm"
-    novalidate
-    (ngSubmit)="movieForm.valid && onSubmit()"
-  >
+  <form class="row g-3" #movieForm="ngForm" novalidate (ngSubmit)="movieForm.valid && onSubmit()">
+    
+    <!-- Title -->
     <div class="col">
       <label for="title" class="form-label">Title</label>
       <input
@@ -23,13 +20,15 @@
       <div class="alert alert-danger">Title is required</div>
       }
     </div>
+
+    <!-- Director -->
     <div class="col">
       <label for="director" class="form-label">Director</label>
       <input
         [(ngModel)]="movie.director"
         type="text"
         class="form-control"
-        id="title"
+        id="director"
         #directorCtrl="ngModel"
         name="director"
         required
@@ -39,11 +38,14 @@
       }
     </div>
 
+    <!-- Année -->
     <div class="col">
       <label for="releaseYear" class="form-label">Release year</label>
       <input
         [(ngModel)]="movie.release_year"
-        type="text"
+        type="number"
+        min="1888"
+        max="2100"
         class="form-control"
         id="releaseYear"
         #releaseYearCtrl="ngModel"
@@ -54,8 +56,12 @@
       <div class="alert alert-danger">Release year is required</div>
       }
     </div>
+
+    <!-- Rating -->
     <div class="col">
-      <label for="rating" class="form-label">Rating</label>
+      <label for="rating" class="form-label">
+        <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />Rating</label
+      >
       <input
         [(ngModel)]="movie.rating"
         type="text"
@@ -69,7 +75,32 @@
       <div class="alert alert-danger">Rating is required</div>
       }
     </div>
-  
+
+    <!-- Categorie -->
+    <div class="col-12 col-md-6">
+      <label for="category_id" class="form-label">Category</label>
+      <select
+        [(ngModel)]="movie.category_id"
+        class="form-select"
+        id="category_id"
+        #categoryIdCtrl="ngModel"
+        name="category_id"
+        required
+        [class.is-invalid]="
+          categoryIdCtrl.invalid && (categoryIdCtrl.touched || movieForm.submitted)
+        "
+      >
+        <option [ngValue]="null" disabled>-- Choose a category --</option>
+        @for (category of categories; track $index) {
+        <option [ngValue]="category.id">{{ category.label }}</option>
+        }
+      </select>
+
+      @if (categoryIdCtrl.invalid && (categoryIdCtrl.touched || movieForm.submitted)) {
+      <div class="invalid-feedback">Category is required</div>
+      }
+    </div>
+
     <div class="col-12">
       <button class="btn btn-primary m-1" type="submit">
         {{ isEditing ? 'Modify' : 'Add' }}
