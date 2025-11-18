@@ -1,7 +1,7 @@
 <!-- Email -->
 
 <form novalidate (ngSubmit)="loginForm.valid && login()" #loginForm="ngForm">
-  <!-- novalidate permet d'empecher le rechargement de la page; l'evenement lié au ngSubmit ne se déclenche que si le form est valid-->
+  <!-- novalidate permet d'empecher le rechargement de la page; l'evenement lié au ngSubmit ne se déclenche que si le form est valide-->
   <div class="mb-3">
     <label for="email" class="form-label">Email</label>
     <input

@@ -1,37 +1,8 @@
 <div class="container py-5 text-center">
   <h1 class="display-4">Welcome to Cinezone🎬</h1>
-  <p class="lead">Your movie catalog app built with Angular + Express + MySQL</p>
   <hr class="my-4" />
-  <a [routerLink]="['/movies']" class="btn btn-primary btn-lg" href="#">Browse Movies</a>
 </div>
 
-<!-- About Me -->
-<div class="container py-5">
-  <div class="card shadow-lg">
-    <div class="card-header bg-dark text-white">
-      <h4 class="mb-0">About Me</h4>
-    </div>
-    <div class="card-body text-center">
-      <h5 class="card-title">Hello 👋</h5>
-      <p class="card-text">
-        My name is Aline Horn, and I'm a web and mobile development student just beginning my journey
-        into the world of programming 😊 <br />
-
-        This project was built using **Angular** for the frontend and **Express + MySQL** for the
-        backend.<br />
-
-        The main goals of this project are to develop an application that allows: ✅ Displaying a
-        list of movies ✅ Viewing movie details ✅ Adding new movies ✅ Modifying existing movies
-        ✅Deleting movies ✅ Managing authentication (login + logout) ✅ Securing certain pages
-        <br />
-      </p>
-      <a
-        href="https://github.com/Aline-Horn"
-        target="_blank"
-        class="btn btn-outline-dark btn-sm mx-1"
-      >
-        GitHub
-      </a>
-    </div>
-  </div>
+<div class="container mt-4">
+  <app-movies-list></app-movies-list>
 </div>

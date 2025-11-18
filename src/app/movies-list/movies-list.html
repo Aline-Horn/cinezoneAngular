@@ -1,60 +1,64 @@
 <div class="container py-4">
-  <h2 class="mb-3">List of movies</h2>
+  <h2 class="mb-3">Catalogue films</h2>
 
-  <!-- Message d'erreur -->
+  <!-- Mensagem de erro -->
   @if (errorMessage) {
   <div class="alert alert-danger">
     {{ errorMessage }}
   </div>
   }
-  <!-- Le bouton « Nouveau film » n'apparaît que si l'utilisateur est connecté -->
-  @if (authService.user) {
 
+  <!-- Botão "New movie" só se conectado -->
+  @if (authService.user) {
   <a routerLink="/movies/create" class="btn btn-sm btn-success m-1">New movie</a>
   }
 
-  <ul class="list-group">
-    @for (movie of movies; track movie.id) {
+  <!-- GRID DE CARDS -->
+  <div class="row mt-3">
+    @for (movie of movies; track movie.id) { @if (!deletedMovies.includes(movie.id!)) {
 
-    <!-- for parcours le tableau des films; track movie.id permet à Angular d'identifier de manière unique chaque élément-->
-    @if (!deletedMovies.includes(movie.id!)) {
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
+      <div class="card h-100 text-center">
+        <!-- PÔSTER CLICÁVEL -->
+        <a [routerLink]="['/movies', movie.id]">
+          <div class="movie-poster-placeholder card-img-top"></div>
+          <!--
+      Quando tiver img real:
+      <img class="card-img-top" [src]="movie.posterUrl" alt="{{ movie.title }}">
+      -->
+        </a>
 
-    <!-- Pour chaque film, la condition if est appliquée -->
-    <li class="list-group-item d-flex justify-content-between align-items-center">
-      <span>
-        <strong>{{ movie.title }}</strong>
-        <small class="text-muted">({{ movie.release_year }})</small>
+        <div class="card-body p-2">
+          <h6 class="card-title mb-1 text-truncate">
+            {{ movie.title }}
+          </h6>
 
-        <!-- Rating -->
-        <small class="text-muted">
-          <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />
-          ({{ movie.rating }})
-        </small>
+          <small class="text-muted d-block mb-1">
+            ({{ movie.release_year }})
+            <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />
+            ({{ movie.rating }})
+          </small>
 
-        <!-- Categorie -->
-        <span class="badge bg-info ms-2">
-          {{ categories[movie.category_id] || 'Unknown' }}
-        </span>
-      </span>
+          <span class="badge badge-category">
+            {{ categories[movie.category_id] || 'Unknown' }}
+          </span>
+        </div>
 
-      <div class="btn-group">
-        <!-- Tout le monde peut voir les détails -->
-        <a [routerLink]="['/movies', movie.id]" class="btn btn-sm btn-warning m-1">Details</a>
+        <div class="card-footer bg-transparent border-0 pb-2">
+          <!-- Editar e apagar só se logado -->
+          @if (authService.user) {
+          <a [routerLink]="['/movies', movie.id, 'edit']" class="btn btn-sm btn-edit m-1">Edit</a>
 
-        <!-- Modifier uniquement si connecté -->
-        @if (authService.user) {
-        <a [routerLink]="['/movies', movie.id, 'edit']" class="btn btn-sm btn-secondary m-1"
-          >Edit</a
-        >
-        }
-
-        <!-- Supprimer uniquement si connecté -->
-        @if (authService.user) {
-        <button (click)="deleteMovie(movie.id!)" class="btn btn-sm btn-danger m-1">Delete</button> }
+          <button (click)="deleteMovie(movie.id!)" class="btn btn-sm btn-delete m-1">Delete</button>
+          }
+        </div>
       </div>
-    </li>
+    </div>
+
     } } @empty {
-    <li class="list-group-item text-muted">No items to display.</li>
+    <div class="col-12">
+      <p class="text-muted">No items to display.</p>
+    </div>
     }
-  </ul>
+  </div>
 </div>
