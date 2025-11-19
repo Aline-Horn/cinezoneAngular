@@ -15,7 +15,7 @@
 
   <!-- GRID DE CARDS -->
   <div class="row mt-3">
-    @for (movie of movies; track movie.id) { @if (!deletedMovies.includes(movie.id!)) {
+    @for (movie of paginatedMovies; track movie.id) { @if (!deletedMovies.includes(movie.id!)) {
 
     <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
       <div class="card h-100 text-center">
@@ -61,4 +61,47 @@
     </div>
     }
   </div>
+
+<!-- Barre de pagination -->
+
+  @if (visibleMovies.length > 0) {
+    <div class="d-flex justify-content-between align-items-center mt-3">
+
+      <!-- Affichage par page -->
+      <div class="d-flex align-items-center">
+        <span class="me-2">Affichage par page :</span>
+        <select
+          class="form-select form-select-sm w-auto"
+          (change)="changePageSize($any($event.target).value)"
+        >
+          <option value="4"  [selected]="pageSize === 4">4</option>
+          <option value="8"  [selected]="pageSize === 8">8</option>
+          <option value="12" [selected]="pageSize === 12">12</option>
+        </select>
+      </div>
+
+      <!-- Botões -->
+      <div class="d-flex align-items-center">
+        <button
+          class="btn btn-outline-dark btn-sm me-2"
+          (click)="prevPage()"
+          [disabled]="currentPage === 1"
+        >
+          Précédent
+        </button>
+
+        <span>Page {{ currentPage }} / {{ totalPages }}</span>
+
+        <button
+          class="btn btn-outline-dark btn-sm ms-2"
+          (click)="nextPage()"
+          [disabled]="currentPage === totalPages"
+        >
+          Suivant
+        </button>
+      </div>
+
+    </div>
+  }
+
 </div>
