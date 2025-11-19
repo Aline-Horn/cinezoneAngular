@@ -1,12 +1,13 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-warning">
-  <a [routerLink]="['/']" class="navbar-brand">
+<nav class="navbar navbar-expand-lg navbar-light bg-warning text-uppercase">
+  <a [routerLink]="['/']" class="navbar-brand ms-3">
     <img src="assets/images/logo.png" alt="Cinezone" class="logo-nav me-2" />
   </a>
+
   <button
     class="navbar-toggler"
     type="button"
-    data-toggle="collapse"
-    data-target="#navbarSupportedContent"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarSupportedContent"
     aria-controls="navbarSupportedContent"
     aria-expanded="false"
     aria-label="Toggle navigation"
@@ -15,35 +16,62 @@
   </button>
 
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item active">
-        <a [routerLink]="['/']" class="nav-link" href="#">Home<span class="sr-only"></span></a>
-      </li>
+    <div class="d-flex ms-auto align-items-center gap-1 me-3">
+      <!-- Barre de recherche -->
+      <form class="d-flex" (ngSubmit)="onSearch()">
+        <input
+          class="form-control me-2 text-uppercase"
+          type="search"
+          placeholder="RECHERCHE"
+          aria-label="Search"
+          style="color: #192633"
+          [(ngModel)]="searchTerm"
+          name="searchTerm"
+        />
+        <button class="btn btn-outline-dark" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
 
-      <li class="nav-item">
-        <a [routerLink]="['/movies']" class="nav-link" href="#">Movies</a>
-      </li>
-
-      <li class="nav-item">
-        <a [routerLink]="['/register']" class="nav-link" href="#">SignUp</a>
-      </li>
-    </ul>
-
-    <ul class="navbar-nav me-auto">
-      @if (authService.user) {
-      <li class="nav-item">
-        <a [routerLink]="['/profile']" class="nav-link" href="#">Profile</a>
-      </li>
-
-      <li class="nav-item">
-        <a class="nav-link" (click)="onLoggout($event)" href="#">Logout</a>
-      </li>
-
-      } @else {
-      <li class="nav-item">
-        <a class="nav-link" [routerLink]="['/login']" href="#">Login</a>
-      </li>
-      }
-    </ul>
+      <ul class="navbar-nav ms-auto">
+        @if (authService.user) {
+        <!-- Usuário logado: Profil + Logout -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="accountDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Mon compte
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+            <li><a class="dropdown-item" [routerLink]="['/profile']">Profil</a></li>
+            <li><a class="dropdown-item" (click)="onLoggout($event)">Logout</a></li>
+          </ul>
+        </li>
+        } @else {
+        <!-- Usuário não logado: Login + SignUp -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="guestDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Mon compte
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="guestDropdown">
+            <li><a class="dropdown-item" [routerLink]="['/login']">Login</a></li>
+            <li><a class="dropdown-item" [routerLink]="['/register']">SignUp</a></li>
+          </ul>
+        </li>
+        }
+      </ul>
+    </div>
   </div>
 </nav>
