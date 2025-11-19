@@ -1,0 +1,55 @@
+/* Fundo com imagem */
+.login-bg {
+  background: url('/assets/images/bg1.jpg') center/cover no-repeat;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Camada escura */
+.login-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Caixa central */
+.login-container {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 40px 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Inputs */
+.login-container .form-control {
+  background-color: #222;
+  border: 1px solid #444;
+  color: #fff;
+}
+
+.login-container .form-control:focus {
+  background-color: #222;
+  color: white;
+  border-color: #ffc107;
+  box-shadow: 0 0 8px rgba(255, 193, 7, 0.7);
+}
+
+/* Texto */
+.login-container label {
+  font-weight: 600;
+}
+
+/* Botão */
+.btn-warning {
+  background-color: #ffc107 !important;
+  border: none;
+}
+
+/* Link */
+.login-container a:hover {
+  text-decoration: underline;
+}
