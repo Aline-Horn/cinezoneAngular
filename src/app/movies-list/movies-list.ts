@@ -16,6 +16,10 @@ export class MoviesList {
   errorMessage = '';
   deletedMovies: number[] = []; //stocke les identifiants des films déjà supprimés; ce qui permet de masquer ces éléments à l'écran (en utilisant @if (!deletedMovies.includes(movie.id!)) dans le movies.list.html.
 
+  // Barre de pages suivqnt et precedent
+  currentPage = 1;
+  pageSize = 8; // quantite des films par page
+
   constructor(
     private moviesService: MoviesService,
     private toastr: ToastrService, //messages rapides (toasts) à l'utilisateur (succès ou l'erreur); il faut faire dans le terminal npm install ngx-toastr; npm install @angular/animations
@@ -41,6 +45,48 @@ export class MoviesList {
       },
     });
   }
+
+// Films visibles (sem os deletados)
+  get visibleMovies(): Movie[] {
+    if (!this.movies) return [];
+    return this.movies.filter(
+      (m) => m.id != null && !this.deletedMovies.includes(m.id)
+    );
+
+  }
+
+  // Total de pages
+  get totalPages(): number {
+    const total = Math.ceil(this.visibleMovies.length / this.pageSize);
+    return total > 0 ? total : 1;
+  }
+
+  // Films page actuel
+  get paginatedMovies(): Movie[] {
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    return this.visibleMovies.slice(startIndex, startIndex + this.pageSize);
+  }
+
+  // Page suivante
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+    }
+  }
+
+  // Page precedent
+  prevPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
+
+  // Changer quantite de pages
+  changePageSize(size: number): void {
+    this.pageSize = size;
+    this.currentPage = 1; // return page initial
+  }
+
   //fonction delete
   deleteMovie(id: number): void {
     //reçoit l'ID du film que l'utilisateur a cliqué pour la supprimer.
