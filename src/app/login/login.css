@@ -1,6 +1,6 @@
 /* Fundo com imagem */
 .login-bg {
-  background: url('/assets/images/bg1.jpg') center/cover no-repeat;
+  background: url('/assets/images/bg2.jpg') center/cover no-repeat;
   min-height: 100vh;
   position: relative;
 }
