@@ -29,6 +29,7 @@ export class MovieForm {
   ];
 
   isEditing: boolean = false; //indique si le formulaire est en mode édition (vrai) ou en mode création (faux).
+  stars: number[] = [1, 2, 3, 4, 5];
 
   constructor(
     private movieService: MoviesService,
@@ -58,6 +59,10 @@ export class MovieForm {
         });
       }
     });
+  }
+
+  setRating(star: number): void {
+    this.movie.rating = star;
   }
 
   onSubmit(): void {
