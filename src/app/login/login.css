@@ -1,6 +1,6 @@
 /* Fundo com imagem */
 .login-bg {
-  background: url('/assets/images/bg2.jpg') center/cover no-repeat;
+  background: url('/assets/images/bg3.jpg') center/cover no-repeat;
   min-height: 100vh;
   position: relative;
 }
@@ -21,7 +21,7 @@
   border-radius: 12px;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
 /* Inputs */
