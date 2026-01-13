@@ -1,93 +1,99 @@
+<div class="signup-bg">
+  <div class="signup-overlay">
+    <div class="signup-container">
+      <h2 class="text-center mb-4 text-uppercase text-light">Créez votre compte</h2>
 
+      <form novalidate (ngSubmit)="registerForm.valid && register()" #registerForm="ngForm">
+        <!-- novalidate permet d'empecher le rechargement de la page -->
 
-<!-- Name -->
-<form novalidate (ngSubmit)="registerForm.valid && register()" #registerForm="ngForm">
-  <!-- novalidate permet d'empecher le rechargement de la page -->
-  <div class="mb-3">
-    <label for="name" class="form-label">Name</label>
-    <input
-      type="text"
-      class="form-control"
-      name="name"
-      [(ngModel)]="credentials.name"
-      #nameRef="ngModel"
-      required
-      placeholder="Enter your name"
-    />
+        <!-- Name -->
+        <div class="mb-3">
+          <label class="form-label text-light">Nom</label>
+          <input
+            type="text"
+            class="form-control"
+            name="name"
+            [(ngModel)]="credentials.name"
+            #nameRef="ngModel"
+            required
+            placeholder="Votre nom"
+          />
 
-    <!-- on affiche l'erreur que si l'input a été touché-->
-    @if(nameRef.touched && nameRef.errors){ @if(nameRef.errors['required'] ||
-    nameRef.errors['name']){
-    <div class="alert alert-danger">Enter your name</div>
-    } }
+          <!-- on affiche l'erreur que si l'input a été touché-->
+          @if(nameRef.touched && nameRef.errors){
+          <div class="alert alert-danger mt-1 py-1">Entrez votre nom</div>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label text-light">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="credentials.email"
+            #emailRef="ngModel"
+            required
+            email
+            placeholder="exemple@email.com"
+          />
+          <!-- on affiche l'erreur que si l'input a été touché-->
+          @if(emailRef.touched && emailRef.errors){
+          <div class="alert alert-danger mt-1 py-1">Veuillez entrer un email valide</div>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label text-light">Mot de passe</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            [(ngModel)]="credentials.password"
+            #passwordRef="ngModel"
+            required
+            minlength="10"
+            placeholder="10 caractères minimum"
+          />
+          <!-- on affiche l'erreur que si l'input a été touché-->
+
+          @if(passwordRef.touched && passwordRef.errors){ @if(passwordRef.errors['required']){
+          <div class="alert alert-danger mt-1 py-1">Mot de passe obligatoire</div>
+          } @if(passwordRef.errors['minlength']){
+          <div class="alert alert-danger mt-1 py-1">Minimum 10 caractères</div>
+          } }
+        </div>
+
+        <!-- Confirm password -->
+        <div class="mb-3">
+          <label class="form-label text-light">Confirmer le mot de passe</label>
+          <input
+            type="password"
+            class="form-control"
+            name="confirmPassword"
+            [(ngModel)]="confirmPassword"
+            #confirmRef="ngModel"
+            required
+            minlength="10"
+          />
+
+          @if(confirmRef.touched && confirmPassword && confirmPassword !== credentials.password){
+          <div class="alert alert-danger mt-1 py-1">Les mots de passe ne correspondent pas</div>
+          }
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-warning w-100 mt-3 fw-bold">Envoyer</button>
+
+        <!-- Déjà un compte -->
+        <p class="text-center mt-3">
+          <a [routerLink]="['/login']" class="text-warning text-decoration-none">
+            Déjà un compte ? Connectez-vous
+          </a>
+        </p>
+      </form>
+    </div>
   </div>
-
-  <!-- Email -->
-
-  <div class="mb-3">
-    <label for="email" class="form-label">Email</label>
-    <input
-      type="email"
-      class="form-control"
-      name="email"
-      [(ngModel)]="credentials.email"
-      #emailRef="ngModel"
-      required
-      email
-      placeholder="tata@tata.fr"
-    />
-
-    <!-- on affiche l'erreur que si l'input a été touché-->
-    @if(emailRef.touched && emailRef.errors){ @if(emailRef.errors['required'] ||
-    emailRef.errors['email']){
-    <div class="alert alert-danger">Please enter a valid email</div>
-    } }
-  </div>
-
-  <!-- Password -->
-
-  <div class="mb-3">
-    <label for="password" class="form-label">Password</label>
-    <input
-      type="password"
-      class="form-control"
-      name="password"
-      [(ngModel)]="credentials.password"
-      #passwordRef="ngModel"
-      required
-      minlength="10"
-    />
-
-    <!-- on affiche l'erreur que si l'input a été touché-->
-    @if(passwordRef.touched && passwordRef.errors){ @if(passwordRef.errors['required']){
-    <div class="alert alert-danger">Please enter a valid password</div>
-    } @if(passwordRef.errors['minlength']){
-    <div class="alert alert-danger">Password must contain at least 10 characters</div>
-    } }
-  </div>
-
-  <!-- Confirm password -->
-
-  <div class="mb-3">
-    <label for="password" class="form-label">Confirm password</label>
-    <input
-      type="password"
-      class="form-control"
-      name="confirmPassword"
-      [(ngModel)]="confirmPassword"
-      #confirmRef="ngModel"
-      required
-      minlength="10"
-    />
-
-    <!-- on affiche l'erreur que si l'input a été touché-->
-    @if(confirmRef.touched && confirmPassword && confirmPassword !== credentials.password){
-    <div class="alert alert-danger">Password incorrect</div>
-    }
-  </div>
-
-  <!-- Submit -->
-  <button type="submit" class="btn btn-primary">Submit</button>
-  <!-- Ou se connecter -->
-  <a [routerLink]="['/login']" class="btn btn-link">Do you have a account? Click here to login !</a>
-</form>
+</div>

@@ -1,0 +1,31 @@
+.movie-poster-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3; /* formato poster vertical */
+  background-color: #e9ecef;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.badge-category {
+  background-color: #ffc107 !important; /* amarelo */
+  color: #000 !important; /* texto preto pra contraste */
+}
+
+.btn-delete {
+  background-color: #ff5722 !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.btn-delete:hover {
+  background-color: #e64a19 !important; /* tom mais escuro no hover */
+}
+
+.btn-edit {
+  background-color: #00a8e8 !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.btn-edit:hover {
+  background-color: #008bbf !important; /* tom mais escuro */
+}

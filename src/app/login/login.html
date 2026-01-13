@@ -1,52 +1,86 @@
-<!-- Email -->
+<div class="login-bg">
+  <div class="login-overlay">
 
-<form novalidate (ngSubmit)="loginForm.valid && login()" #loginForm="ngForm">
-  <!-- novalidate permet d'empecher le rechargement de la page; l'evenement lié au ngSubmit ne se déclenche que si le form est valid-->
-  <div class="mb-3">
-    <label for="email" class="form-label">Email</label>
-    <input
-      type="email"
-      class="form-control"
-      name="email"
-      [(ngModel)]="credentials.email"
-      #emailRef="ngModel"
-      required
-      email
-      placeholder="tata@tata.fr"
-    />
-    <!-- on affiche l'erreur que si l'input a été touché-->
-    @if(emailRef.touched && emailRef.errors){ @if(emailRef.errors['required'] ||
-    emailRef.errors['email']){
-    <div class="alert alert-danger">Please enter a valid email</div>
-    } }
+    <div class="login-container">
+
+      <h2 class="text-center mb-4 text-uppercase text-light">
+        Connectez-vous
+      </h2>
+
+      <form
+        novalidate
+        (ngSubmit)="loginForm.valid && login()"
+        #loginForm="ngForm"
+      >
+      <!-- novalidate permet d'empecher le rechargement de la page; l'evenement lié au ngSubmit ne se déclenche que si le form est valide-->
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label text-light">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="credentials.email"
+            #emailRef="ngModel"
+            required
+            email
+            placeholder="exemple@email.com"
+          />
+          <!-- on affiche l'erreur que si l'input a été touché-->
+
+          @if(emailRef.touched && emailRef.errors){
+            <div class="alert alert-danger mt-1 py-1">
+              Veuillez entrer un email valide
+            </div>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label text-light">Mot de passe</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            [(ngModel)]="credentials.password"
+            #passwordRef="ngModel"
+            required
+            minlength="10"
+            placeholder="10 caractères minimum"
+          />
+           <!-- on affiche l'erreur que si l'input a été touché-->
+
+          @if(passwordRef.touched && passwordRef.errors){
+            @if(passwordRef.errors['required']){
+              <div class="alert alert-danger mt-1 py-1">
+                Mot de passe obligatoire
+              </div>
+            }
+            @if(passwordRef.errors['minlength']){
+              <div class="alert alert-danger mt-1 py-1">
+                Minimum 10 caractères
+              </div>
+            }
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-warning w-100 mt-3 fw-bold"
+        >
+          Se connecter
+        </button>
+
+        <p class="text-center mt-3">
+          <a [routerLink]="['/register']" class="text-warning text-decoration-none">
+            Pas de compte ? Créez-en un
+          </a>
+        </p>
+
+      </form>
+
+    </div>
+
   </div>
-
-  <!-- Password -->
-
-  <div class="mb-3">
-    <label for="password" class="form-label">Password</label>
-    <input
-      type="password"
-      class="form-control"
-      name="password"
-      [(ngModel)]="credentials.password"
-      #passwordRef="ngModel"
-      required
-      minlength="10"
-    />
-    <!-- on affiche l'erreur que si l'input a été touché-->
-    @if(passwordRef.touched && passwordRef.errors){ @if(passwordRef.errors['required']){
-    <div class="alert alert-danger">Please enter a valid password</div>
-    } @if(passwordRef.errors['minlength']){
-    <div class="alert alert-danger">Password must contain at least 10 characters</div>
-    } }
-  </div>
-
-  <button type="submit" class="btn btn-primary">Connect</button>
-</form>
-
-<!-- <form (ngSubmit)="login()">
-<input type="email" name="email" [(ngModel)]="credentials.email" required>
-<input type="password" name="password" [(ngModel)]="credentials.password" required>
-<button type="submit">Connection</button>
-</form> -->
+</div>

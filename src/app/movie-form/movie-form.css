@@ -1,0 +1,23 @@
+.edit-bg {
+  background: url('/assets/images/bg4.jpg') center/cover no-repeat;
+  min-height: 100vh;
+  position: relative;
+}
+
+.edit-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-overlay .container {
+  background: rgba(0, 0, 0, 0.85);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+
+  max-width: 420px; /* 👈 CONTROLA A LARGURA DO FUNDO PRETO */
+  width: 100%;
+}

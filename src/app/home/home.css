@@ -1,0 +1,15 @@
+/* Fundo Cinezone com imagem */
+.cinezone-bg {
+  background: url('/assets/images/bg1.jpg') center/cover no-repeat;
+  min-height: 50vh;
+  position: relative;
+}
+
+/* Camada escura */
+.cinezone-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
