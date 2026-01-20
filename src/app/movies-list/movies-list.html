@@ -3,70 +3,73 @@
 
   <!-- Mensagem de erro -->
   @if (errorMessage) {
-  <div class="alert alert-danger">
-    {{ errorMessage }}
-  </div>
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
   }
 
   <!-- Botão "New movie" só se conectado -->
-  @if (authService.user) {
-  <a routerLink="/movies/create" class="btn btn-sm btn-success m-1">New movie</a>
+  @if (authService.user?.role === 'admin') {
+    <a routerLink="/movies/create" class="btn btn-sm btn-success m-1">New movie</a>
   }
 
   <!-- GRID DE CARDS -->
   <div class="row mt-3">
-    @for (movie of paginatedMovies; track movie.id) { @if (!deletedMovies.includes(movie.id!)) {
-
-    <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
-      <div class="card h-100 text-center">
-        <!-- PÔSTER CLICÁVEL -->
-        <a [routerLink]="['/movies', movie.id]">
-          <div class="movie-poster-placeholder card-img-top"></div>
-          <!--
+    @for (movie of paginatedMovies; track movie.id) {
+      @if (!deletedMovies.includes(movie.id!)) {
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
+          <div class="card h-100 text-center">
+            <!-- PÔSTER CLICÁVEL -->
+            <a [routerLink]="['/movies', movie.id]">
+              <div class="movie-poster-placeholder card-img-top"></div>
+              <!--
       Quando tiver img real:
       <img class="card-img-top" [src]="movie.posterUrl" alt="{{ movie.title }}">
       -->
-        </a>
+            </a>
 
-        <div class="card-body p-2">
-          <h6 class="card-title mb-1 text-truncate">
-            {{ movie.title }}
-          </h6>
+            <div class="card-body p-2">
+              <h6 class="card-title mb-1 text-truncate">
+                {{ movie.title }}
+              </h6>
 
-          <small class="text-muted d-block mb-1">
-            ({{ movie.release_year }})
-            <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />
-            ({{ movie.rating }})
-          </small>
+              <small class="text-muted d-block mb-1">
+                ({{ movie.release_year }})
+                <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />
+                ({{ movie.rating }})
+              </small>
 
-          <span class="badge badge-category">
-            {{ categories[movie.category_id] || 'Unknown' }}
-          </span>
+              <span class="badge badge-category">
+                {{ categories[movie.category_id] || 'Unknown' }}
+              </span>
+            </div>
+
+            <div class="card-footer bg-transparent border-0 pb-2">
+              <!-- Editar e apagar só se logado -->
+              @if (authService.user?.role === 'admin') {
+                <a [routerLink]="['/movies', movie.id, 'edit']" class="btn btn-sm btn-edit m-1"
+                  >Edit</a
+                >
+
+                <button (click)="deleteMovie(movie.id!)" class="btn btn-sm btn-delete m-1">
+                  Delete
+                </button>
+              }
+            </div>
+          </div>
         </div>
-
-        <div class="card-footer bg-transparent border-0 pb-2">
-          <!-- Editar e apagar só se logado -->
-          @if (authService.user) {
-          <a [routerLink]="['/movies', movie.id, 'edit']" class="btn btn-sm btn-edit m-1">Edit</a>
-
-          <button (click)="deleteMovie(movie.id!)" class="btn btn-sm btn-delete m-1">Delete</button>
-          }
-        </div>
+      }
+    } @empty {
+      <div class="col-12">
+        <p class="text-muted">No items to display.</p>
       </div>
-    </div>
-
-    } } @empty {
-    <div class="col-12">
-      <p class="text-muted">No items to display.</p>
-    </div>
     }
   </div>
 
-<!-- Barre de pagination -->
+  <!-- Barre de pagination -->
 
   @if (visibleMovies.length > 0) {
     <div class="d-flex justify-content-between align-items-center mt-3">
-
       <!-- Affichage par page -->
       <div class="d-flex align-items-center">
         <span class="me-2">Affichage par page :</span>
@@ -74,8 +77,8 @@
           class="form-select form-select-sm w-auto"
           (change)="changePageSize($any($event.target).value)"
         >
-          <option value="4"  [selected]="pageSize === 4">4</option>
-          <option value="8"  [selected]="pageSize === 8">8</option>
+          <option value="4" [selected]="pageSize === 4">4</option>
+          <option value="8" [selected]="pageSize === 8">8</option>
           <option value="12" [selected]="pageSize === 12">12</option>
         </select>
       </div>
@@ -100,8 +103,6 @@
           Suivant
         </button>
       </div>
-
     </div>
   }
-
 </div>

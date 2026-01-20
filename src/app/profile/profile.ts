@@ -19,7 +19,7 @@ export class Profile {
         this.user = profileUser;
       },
       error: () => {
-        alert ('Enter your login');
+        alert('Enter your login');
       },
     });
   }

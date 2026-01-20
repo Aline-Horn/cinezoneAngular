@@ -4,6 +4,7 @@ import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { Movie } from '../common/movie.interface';
 import { MoviesService } from '../common/movies-service';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from '../common/auth-service';
 
 @Component({
   selector: 'app-movie-form',
@@ -35,7 +36,8 @@ export class MovieForm {
     private movieService: MoviesService,
     private toastr: ToastrService,
     private routeur: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    public authService: AuthService,
   ) {}
 
   ngOnInit(): void {

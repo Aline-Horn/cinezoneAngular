@@ -4,34 +4,43 @@ import { Observable } from 'rxjs';
 import { Movie } from './movie.interface';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MoviesService {
-  private baseUrl= 'http://localhost:3000'; //url de base pour récupérer les données de mySql
+  private baseUrl = 'http://localhost:3000'; //url de base pour récupérer les données de mySql
 
-  constructor (private http: HttpClient) {} //Angular voit que j´ai demandé un HttpClient (service Angular qui effectue des appels HTTP (get, post, put etc); pour ça il faut enregistrer le provideHttpClient dans app.config.
-  
+  constructor(private http: HttpClient) {} //Angular voit que j´ai demandé un HttpClient (service Angular qui effectue des appels HTTP (get, post, put etc); pour ça il faut enregistrer le provideHttpClient dans app.config.
+
   //Liste movies
-  getMovies():Observable<Movie[]> { //méthode getMovies() - stocke et renvoie la liste; observable est comme une boîte 'magique' qui trasmettre des données ; il se produit seulement quand il y a um "subscribe" dans le fichiers composant.ts.
+  getMovies(): Observable<Movie[]> {
+    //méthode getMovies() - stocke et renvoie la liste; observable est comme une boîte 'magique' qui trasmettre des données ; il se produit seulement quand il y a um "subscribe" dans le fichiers composant.ts.
     return this.http.get<Movie[]>(`${this.baseUrl}/movies`);
   }
 
   //Movie.id
-  getMovie(id: number): Observable<Movie> { //il fait get pour trouver l'id d'un movie; http://localhost:3000/movies/123
+  getMovie(id: number): Observable<Movie> {
+    //il fait get pour trouver l'id d'un movie; http://localhost:3000/movies/123
     return this.http.get<Movie>(`${this.baseUrl}/movies/${id}`);
   }
-  //Add movies
-  createMovie(movie: Movie): Observable<Movie> { //création d´un nouveau movie; http://localhost:3000/movie
-    return this.http.post<Movie>(`${this.baseUrl}/movies`, movie);
+  //Add movies (ADMIN)
+  createMovie(movie: Movie): Observable<Movie> {
+    //création d´un nouveau movie; http://localhost:3000/movie
+    return this.http.post<Movie>(`${this.baseUrl}/movies`, movie, {
+      withCredentials: true,
+    });
   }
-  //Modifier movie
-  updateMovie(id: number, movie: Movie): Observable<Movie> { //modification d'un movie; http://localhost:3000/movies/123
-  return this.http.put<Movie>(`${this.baseUrl}/movies/${id}`, movie);
+  //Modifier movie (ADMIN)
+  updateMovie(id: number, movie: Movie): Observable<Movie> {
+    //modification d'un movie; http://localhost:3000/movies/123
+    return this.http.put<Movie>(`${this.baseUrl}/movies/${id}`, movie, {
+      withCredentials: true,
+    });
   }
-  //Supprimer movie
-  deleteMovie(id: number): Observable<void> { //suppression d´un movie; http://localhost:3000/movies/123
-    return this.http.delete<void>(`${this.baseUrl}/movies/${id}`);
+  //Supprimer movie (ADMIN)
+  deleteMovie(id: number): Observable<void> {
+    //suppression d´un movie; http://localhost:3000/movies/123
+    return this.http.delete<void>(`${this.baseUrl}/movies/${id}`, {
+      withCredentials: true,
+    });
   }
-
 }
-

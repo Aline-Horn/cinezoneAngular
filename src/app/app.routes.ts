@@ -7,16 +7,17 @@ import { Login } from './login/login';
 import { Register } from './register/register';
 import { Profile } from './profile/profile';
 import { authGuard } from './common/auth.guard';
+import { adminGuard } from './common/admin.guard';
 
 export const routes: Routes = [
   { path: '', component: Home }, //commencer pour le routes plus spécifiques (fixes : création, connexion, profil, etc.); ensuite, routes avec paramètres (:id, :slug, etc.); le dernier mettre le caractère générique **.
   { path: 'movies', component: MoviesList },
-  { path: 'movies/create', component: MovieForm, canActivate: [authGuard] },
+  { path: 'movies/create', component: MovieForm, canActivate: [adminGuard] },
   { path: 'register', component: Register },
   { path: 'login', component: Login },
   { path: 'profile', component: Profile, canActivate: [authGuard] },
   { path: '', redirectTo: 'profile', pathMatch: 'full' },
   { path: 'movies/:id', component: MovieDetail },
-  { path: 'movies/:id/edit', component: MovieForm, canActivate: [authGuard] },
+  { path: 'movies/:id/edit', component: MovieForm, canActivate: [adminGuard] },
   { path: '**', redirectTo: '' }, //redirige vers la route d'origine (route vide).
 ];

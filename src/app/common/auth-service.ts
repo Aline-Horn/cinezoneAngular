@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { User } from './user.interface';
 import { Signup } from './signup.interface';
 import { LoginUser } from './loginUser.interface';
@@ -35,10 +35,17 @@ export class AuthService {
       })
 
       .pipe(
+        // Depois do login OK, chama /profile
+        switchMap(() =>
+          this.http.get<User>(`${this.baseUrl}/profile`, {
+            withCredentials: true,
+          }),
+        ),
+        // Salva o user (com role) no service
         tap({
           next: (user) => (this.user = user),
           error: () => (this.user = null),
-        })
+        }),
       );
   }
 
@@ -63,7 +70,7 @@ export class AuthService {
       tap(() => {
         this.user = null;
         console.log('Logout done');
-      })
+      }),
     );
   }
 }
