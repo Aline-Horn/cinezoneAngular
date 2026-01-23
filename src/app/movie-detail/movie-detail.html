@@ -50,10 +50,11 @@
       </div>
 
       <!-- CARD DE REVIEW DO USUÁRIO -->
-      <div class="card shadow border-0">
+      @if (authService.user?.role === 'user') {
+        <div class="card shadow border-0">
         <div class="card-header bg-light">
           <strong>Your review</strong>
-        </div>
+        </div> }
 
         <div class="card-body">
           <!-- Rating do usuário -->

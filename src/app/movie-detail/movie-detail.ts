@@ -17,7 +17,7 @@ export class MovieDetail {
   constructor(
     private route: ActivatedRoute,
     private moviesService: MoviesService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
   ) {}
 
   loading = false;
@@ -71,7 +71,7 @@ export class MovieDetail {
   }
 
   // 💬 Enviar comentário
-  submitReview(): void {
+  /*submitReview(): void {
     if (!this.movie) return;
 
     // Aqui futuramente você pode salvar no backend
@@ -86,5 +86,54 @@ export class MovieDetail {
     // Limpar após envio (opcional)
     this.userRating = 0;
     this.userComment = '';
+  }
+} */
+  submitReview(): void {
+    if (!this.movie) return;
+
+    const movieId = this.movie.id!;
+    const rating = this.userRating;
+    const comment = this.userComment.trim();
+
+    if (rating < 1 || rating > 5) {
+      this.toastr.error('Please choose a rating between 1 and 5.');
+      return;
+    }
+
+    // 1) Envia rating (MySQL)
+    this.moviesService.rateMovie(movieId, rating).subscribe({
+      next: () => {
+        // 2) Se tiver comentário, envia comentário (Mongo)
+        if (comment.length > 0) {
+          this.moviesService.addComment(movieId, comment).subscribe({
+            next: () => {
+              this.toastr.success('Review saved successfully!');
+              this.userRating = 0;
+              this.userComment = '';
+
+              // Recarrega o filme para atualizar média e contagem (se você mostrar isso)
+              this.loadMovie(movieId);
+              // (Opcional) recarregar comentários
+              // this.loadComments(movieId);
+            },
+            error: (err) => {
+              console.error(err);
+              this.toastr.error('Rating saved, but comment failed.');
+            },
+          });
+        } else {
+          this.toastr.success('Rating saved successfully!');
+          this.userRating = 0;
+          this.userComment = '';
+          this.loadMovie(movieId);
+        }
+      },
+      error: (err) => {
+        console.error(err);
+        if (err.status === 401) this.toastr.error('Please login to rate.');
+        else if (err.status === 403) this.toastr.error('Only users can rate movies.');
+        else this.toastr.error('Failed to save rating.');
+      },
+    });
   }
 }

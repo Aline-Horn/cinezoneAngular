@@ -68,41 +68,6 @@
                 }
               </div>
 
-              <!-- Rating em estrelas -->
-              <div class="mb-3">
-                <label class="form-label"> Rating </label>
-
-                <div>
-                  @for (star of stars; track star) {
-                    <span
-                      class="fs-4 me-1"
-                      style="cursor: pointer"
-                      [class.text-warning]="star <= movie.rating"
-                      [class.text-secondary]="star > movie.rating"
-                      (click)="setRating(star)"
-                    >
-                      ★
-                    </span>
-                  }
-                  <span class="ms-2 text-muted">
-                    {{ movie.rating ? movie.rating + '/5' : 'Click a star' }}
-                  </span>
-                </div>
-
-                <!-- Campo hidden só pra validação e binding -->
-                <input
-                  type="hidden"
-                  [(ngModel)]="movie.rating"
-                  #ratingCtrl="ngModel"
-                  name="rating"
-                  required
-                />
-
-                @if (ratingCtrl.errors && (ratingCtrl.touched || movieForm.submitted)) {
-                  <div class="alert alert-danger mt-2">Rating is required</div>
-                }
-              </div>
-
               <!-- Category -->
               <div class="mb-3">
                 <label for="category_id" class="form-label">Category</label>
