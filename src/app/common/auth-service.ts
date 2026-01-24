@@ -25,6 +25,15 @@ export class AuthService {
       withCredentials: true, //withCredentials autorise Angular à envoyer/accepter les cookies dans les requêtes
     });
   }
+
+  /*login(data: { email: string; password: string }): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/login`, data, { withCredentials: true }).pipe(
+      tap({
+        next: () => this.refreshProfile(), // chama /profile e preenche this.user
+        error: () => (this.user = null),
+      }),
+    );
+  } */
   // LOGIN (POST /login); return l´utilisateur et fait l´autentification cookie httpOnly
   login(data: LoginUser): Observable<User> {
     //interface LoginUser (email et password)

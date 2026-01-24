@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Movie } from '../common/movie.interface';
 import { NgIf, NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../common/auth-service';
 
 @Component({
   selector: 'app-movie-detail',
@@ -18,6 +19,7 @@ export class MovieDetail {
     private route: ActivatedRoute,
     private moviesService: MoviesService,
     private toastr: ToastrService,
+    public authService: AuthService,
   ) {}
 
   loading = false;
@@ -70,7 +72,7 @@ export class MovieDetail {
     this.userRating = value;
   }
 
-  // 💬 Enviar comentário
+  // Enviar comentário
   /*submitReview(): void {
     if (!this.movie) return;
 
@@ -95,45 +97,59 @@ export class MovieDetail {
     const rating = this.userRating;
     const comment = this.userComment.trim();
 
-    if (rating < 1 || rating > 5) {
-      this.toastr.error('Please choose a rating between 1 and 5.');
+    const hasRating = Number.isInteger(rating) && rating >= 1 && rating <= 5;
+    const hasComment = comment.length > 0;
+
+    if (!hasRating && !hasComment) {
+      this.toastr.error('Please add a rating or a comment.');
       return;
     }
 
-    // 1) Envia rating (MySQL)
-    this.moviesService.rateMovie(movieId, rating).subscribe({
-      next: () => {
-        // 2) Se tiver comentário, envia comentário (Mongo)
-        if (comment.length > 0) {
-          this.moviesService.addComment(movieId, comment).subscribe({
-            next: () => {
-              this.toastr.success('Review saved successfully!');
-              this.userRating = 0;
-              this.userComment = '';
+    // 1) Se tem rating, salva rating (MySQL)
+    const saveRating = hasRating ? this.moviesService.rateMovie(movieId, rating) : null;
 
-              // Recarrega o filme para atualizar média e contagem (se você mostrar isso)
-              this.loadMovie(movieId);
-              // (Opcional) recarregar comentários
-              // this.loadComments(movieId);
-            },
-            error: (err) => {
-              console.error(err);
-              this.toastr.error('Rating saved, but comment failed.');
-            },
-          });
-        } else {
-          this.toastr.success('Rating saved successfully!');
-          this.userRating = 0;
-          this.userComment = '';
+    // 2) Se tem comentário, salva comentário (Mongo)
+    const saveComment = hasComment ? this.moviesService.addComment(movieId, comment) : null;
+
+    // Executa rating primeiro (se existir), depois comment (se existir)
+    const afterRating = () => {
+      if (saveComment) {
+        saveComment.subscribe({
+          next: () => {
+            this.toastr.success('Review saved!');
+            this.userRating = 0;
+            this.userComment = '';
+            // opcional: recarregar dados/ comentários
+            // this.loadComments(movieId);
+          },
+          error: (err) => {
+            console.error(err);
+            this.toastr.error('Comment failed to save.');
+          },
+        });
+      } else {
+        this.toastr.success('Rating saved!');
+        this.userRating = 0;
+        this.userComment = '';
+      }
+    };
+
+    if (saveRating) {
+      saveRating.subscribe({
+        next: () => {
+          // opcional: atualizar média no card
           this.loadMovie(movieId);
-        }
-      },
-      error: (err) => {
-        console.error(err);
-        if (err.status === 401) this.toastr.error('Please login to rate.');
-        else if (err.status === 403) this.toastr.error('Only users can rate movies.');
-        else this.toastr.error('Failed to save rating.');
-      },
-    });
+          afterRating();
+        },
+        error: (err) => {
+          console.error(err);
+          if (err.status === 401) this.toastr.error('Please login.');
+          else if (err.status === 403) this.toastr.error('Only users can review.');
+          else this.toastr.error('Failed to save rating.');
+        },
+      });
+    } else {
+      afterRating();
+    }
   }
 }

@@ -8,28 +8,27 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-login',
   imports: [FormsModule, RouterLink],
   templateUrl: './login.html',
-  styleUrl: './login.css'
+  styleUrl: './login.css',
 })
 export class Login {
-credentials = { email: '', password: '' };
+  credentials = { email: '', password: '' };
 
- constructor( //reçois des services prêts
+  constructor(
+    //reçois des services prêts
     private auth: AuthService, //se communique avec le backend
     private router: Router, //utilisé pour directionner la route
-    private toastr: ToastrService //ngx-toastr, affiche des notifications de réussite ou d'erreur.
+    private toastr: ToastrService, //ngx-toastr, affiche des notifications de réussite ou d'erreur.
   ) {}
 
-login() {
-  this.auth.login(this.credentials).subscribe({
-   next: (res) => {
+  login() {
+    this.auth.login(this.credentials).subscribe({
+      next: () => {
         this.toastr.success('Logged in!');
         this.router.navigate(['/movies']);
-    },
-    error: (err) => {
-      this.toastr.error ('Login failed');
-    }
-  });
-} }
-
-
-
+      },
+      error: () => {
+        this.toastr.error('Login failed');
+      },
+    });
+  }
+}

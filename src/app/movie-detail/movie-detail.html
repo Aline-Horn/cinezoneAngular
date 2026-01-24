@@ -4,102 +4,101 @@
       <a routerLink="/movies" class="btn btn-warning btn-sm mb-3">&larr; Back</a>
 
       @if (loading) {
-      <div class="d-flex justify-content-center my-5">
-        <div class="spinner-border" role="status"></div>
-      </div>
+        <div class="d-flex justify-content-center my-5">
+          <div class="spinner-border" role="status"></div>
+        </div>
       } @else if (movie) {
+        <!-- CARD DO FILME -->
+        <div class="card shadow-lg border-0 mb-4">
+          <div class="row g-0">
+            <!-- IMAGEM -->
+            <div
+              class="movie-poster-placeholder d-flex align-items-center justify-content-center text-white"
+            ></div>
+            <!-- INFO DO FILME -->
+            <div class="col-md-8">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h2 class="card-title text-primary mb-1">{{ movie.title }}</h2>
+                    <span class="badge bg-warning">
+                      {{ categories[movie.category_id] || 'Unknown' }}
+                    </span>
+                  </div>
+                </div>
 
-      <!-- CARD DO FILME -->
-      <div class="card shadow-lg border-0 mb-4">
-        <div class="row g-0">
-          <!-- IMAGEM -->
-          <div
-            class="movie-poster-placeholder d-flex align-items-center justify-content-center text-white"
-          ></div>
-          <!-- INFO DO FILME -->
-          <div class="col-md-8">
+                <p class="mt-3 mb-1"><strong>Director:</strong> {{ movie.director }}</p>
+                <p class="mb-2"><strong>Year:</strong> {{ movie.release_year }}</p>
+
+                <!-- Rating do filme -->
+                <div class="mb-3">
+                  <strong class="me-2">Rating:</strong>
+                  <span
+                    *ngFor="let star of stars"
+                    class="fs-5"
+                    [class.text-warning]="star <= movie.rating"
+                    [class.text-secondary]="star > movie.rating"
+                  >
+                    ★
+                  </span>
+                  <span class="ms-2 text-muted">({{ movie.rating }}/5)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD DE REVIEW DO USUÁRIO -->
+        @if (authService.user?.role === 'user') {
+          <div class="card shadow border-0">
+            <div class="card-header bg-light">
+              <strong>Your review</strong>
+            </div>
+
             <div class="card-body">
-              <div class="d-flex justify-content-between align-items-start">
+              <!-- Rating do usuário -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Your rating</label>
                 <div>
-                  <h2 class="card-title text-primary mb-1">{{ movie.title }}</h2>
-                  <span class="badge bg-warning">
-                    {{ categories[movie.category_id] || 'Unknown' }}
+                  <span
+                    *ngFor="let star of stars"
+                    class="fs-4 me-1"
+                    style="cursor: pointer"
+                    [class.text-warning]="star <= userRating"
+                    [class.text-secondary]="star > userRating"
+                    (click)="setRating(star)"
+                  >
+                    ★
+                  </span>
+                  <span class="ms-2 text-muted">
+                    {{ userRating > 0 ? userRating + '/5' : 'Click a star' }}
                   </span>
                 </div>
               </div>
 
-              <p class="mt-3 mb-1"><strong>Director:</strong> {{ movie.director }}</p>
-              <p class="mb-2"><strong>Year:</strong> {{ movie.release_year }}</p>
-
-              <!-- Rating do filme -->
+              <!-- Comentário -->
               <div class="mb-3">
-                <strong class="me-2">Rating:</strong>
-                <span
-                  *ngFor="let star of stars"
-                  class="fs-5"
-                  [class.text-warning]="star <= movie.rating"
-                  [class.text-secondary]="star > movie.rating"
-                >
-                  ★
-                </span>
-                <span class="ms-2 text-muted">({{ movie.rating }}/5)</span>
+                <label class="form-label fw-semibold">Your comment</label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  [(ngModel)]="userComment"
+                  placeholder="Write your opinion about this movie..."
+                ></textarea>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- CARD DE REVIEW DO USUÁRIO -->
-      @if (authService.user?.role === 'user') {
-        <div class="card shadow border-0">
-        <div class="card-header bg-light">
-          <strong>Your review</strong>
-        </div> }
-
-        <div class="card-body">
-          <!-- Rating do usuário -->
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Your rating</label>
-            <div>
-              <span
-                *ngFor="let star of stars"
-                class="fs-4 me-1"
-                style="cursor: pointer"
-                [class.text-warning]="star <= userRating"
-                [class.text-secondary]="star > userRating"
-                (click)="setRating(star)"
+              <button
+                class="btn btn-warning"
+                [disabled]="userRating === 0 && !userComment.trim()"
+                (click)="submitReview()"
               >
-                ★
-              </span>
-              <span class="ms-2 text-muted">
-                {{ userRating > 0 ? userRating + '/5' : 'Click a star' }}
-              </span>
+                Save review
+              </button>
             </div>
           </div>
-
-          <!-- Comentário -->
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Your comment</label>
-            <textarea
-              class="form-control"
-              rows="3"
-              [(ngModel)]="userComment"
-              placeholder="Write your opinion about this movie..."
-            ></textarea>
-          </div>
-
-          <button
-            class="btn btn-warning"
-            [disabled]="userRating === 0 && !userComment.trim()"
-            (click)="submitReview()"
-          >
-            Save review
-          </button>
-        </div>
-      </div>
-
+        }
       } @else {
-      <div class="alert alert-warning">Movie not found.</div>
+        <div class="alert alert-warning">Movie not found.</div>
       }
     </div>
   </div>
