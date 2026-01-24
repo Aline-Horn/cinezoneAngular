@@ -43,4 +43,31 @@ export class MoviesService {
       withCredentials: true,
     });
   }
+  rateMovie(movieId: number, rating: number) {
+    return this.http.post(
+      `${this.baseUrl}/movies/${movieId}/rating`,
+      { rating },
+      { withCredentials: true },
+    );
+  }
+  // Comments (MongoDB) - user
+  addComment(movieId: number, comment: string) {
+    return this.http.post(
+      `${this.baseUrl}/movies/${movieId}/comments`,
+      { comment },
+      { withCredentials: true },
+    );
+  }
+
+  // Comments list (public)
+  getComments(movieId: number) {
+    return this.http.get<{ items: any[] }>(`${this.baseUrl}/movies/${movieId}/comments`);
+  }
+
+  // Rating summary (public)
+  getRatingSummary(movieId: number) {
+    return this.http.get<{ avgRating: number; ratingsCount: number }>(
+      `${this.baseUrl}/movies/${movieId}/ratings-summary`,
+    );
+  }
 }
