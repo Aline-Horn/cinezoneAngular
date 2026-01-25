@@ -3,6 +3,16 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Movie } from './movie.interface';
 
+export interface CommentDto {
+  _id: string;
+  movieId: number;
+  userId: number;
+  comment: string;
+  authorName?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -61,7 +71,7 @@ export class MoviesService {
 
   // Comments list (public)
   getComments(movieId: number) {
-    return this.http.get<{ items: any[] }>(`${this.baseUrl}/movies/${movieId}/comments`);
+    return this.http.get<{ items: CommentDto[] }>(`${this.baseUrl}/movies/${movieId}/comments`);
   }
 
   // Rating summary (public)
