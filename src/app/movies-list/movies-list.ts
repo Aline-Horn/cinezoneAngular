@@ -4,6 +4,7 @@ import { Movie } from '../common/movie.interface';
 import { MoviesService } from '../common/movies-service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../common/auth-service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-movies-list',
@@ -16,14 +17,17 @@ export class MoviesList {
   errorMessage = '';
   deletedMovies: number[] = []; //stocke les identifiants des films déjà supprimés; ce qui permet de masquer ces éléments à l'écran (en utilisant @if (!deletedMovies.includes(movie.id!)) dans le movies.list.html.
 
-  // Barre de pages suivqnt et precedent
+  // Barre de pages suivqnt en
+  // t precedent
   currentPage = 1;
   pageSize = 8; // quantite des films par page
+  searchTerm = '';
 
   constructor(
     private moviesService: MoviesService,
     private toastr: ToastrService, //messages rapides (toasts) à l'utilisateur (succès ou l'erreur); il faut faire dans le terminal npm install ngx-toastr; npm install @angular/animations
-    public authService: AuthService
+    public authService: AuthService,
+    private route: ActivatedRoute,
   ) {} //Angular injecte le service MoviesService à l'intérieur du composant.
 
   categoryId: number | null = null; //La variable categoryId peut stocker un nombre (l'identifiant d'une catégorie) ou la valeur null;
@@ -32,7 +36,7 @@ export class MoviesList {
     2: 'Drame',
     3: 'Comédie',
     4: 'Thriller',
-    5: 'Science-fiction',
+    5: 'Science-Fiction',
   };
 
   ngOnInit(): void {
@@ -40,19 +44,29 @@ export class MoviesList {
     this.moviesService.getMovies().subscribe({
       //getMovies() renvoie un Observable<Movie[]> qui émet la liste des films provenant du backend; 'subscribe' signifie : « lorsque la réponse arrive, exécutez cette fonction ici ».
       next: (data) => (this.movies = data), //au moment que la réponse de l'API arrive, le tableau de films du composant reçoit les films;
-      error: (err) => {
+      error: () => {
         this.toastr.error('Error server'); //s'il y a une erreur (API ne marche pas), un toast d'erreur apparaît.
       },
     });
+
+    this.route.queryParamMap.subscribe((params) => {
+      this.searchTerm = (params.get('q') ?? '').trim();
+      this.currentPage = 1;
+    });
   }
 
-// Films visibles (sem os deletados)
+  // Films visibles (sem os deletados)
   get visibleMovies(): Movie[] {
     if (!this.movies) return [];
-    return this.movies.filter(
-      (m) => m.id != null && !this.deletedMovies.includes(m.id)
-    );
 
+    const term = this.searchTerm.toLowerCase();
+
+    return this.movies
+      .filter((m) => m.id != null && !this.deletedMovies.includes(m.id))
+      .filter((m) => {
+        if (!term) return true;
+        return (m.title ?? '').toLowerCase().includes(term);
+      });
   }
 
   // Total de pages
@@ -103,5 +117,4 @@ export class MoviesList {
         },
       });
   }
-  
 }

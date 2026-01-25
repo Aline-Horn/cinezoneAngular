@@ -11,7 +11,10 @@ import { FormsModule } from '@angular/forms';
 })
 export class Navbar {
   searchTerm: string = '';
-  constructor(public authService: AuthService, private router: Router) {}
+  constructor(
+    public authService: AuthService,
+    private router: Router,
+  ) {}
   onLoggout(event: Event): void {
     // bloque le changement de page du lien
     event.preventDefault();
@@ -21,15 +24,10 @@ export class Navbar {
     });
   }
 
-
- onSearch(): void {
+  onSearch(): void {
     const term = this.searchTerm.trim();
-    if (!term) {
-      return; // não faz nada se o campo estiver vazio
-    }
-
     // aqui você decide pra onde ir com o termo de busca
-    this.router.navigate(['/search'], { queryParams: { q: term } });
+    this.router.navigate(['/movies'], { queryParams: { q: term } });
 
     // se quiser limpar o campo depois:
     // this.searchTerm = '';

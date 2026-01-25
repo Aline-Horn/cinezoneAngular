@@ -1,6 +1,6 @@
 <div class="container my-4">
   <div class="row justify-content-center">
-    <div class="col-lg-8">
+    <div class="col-lg-6 col-md-8">
       <a routerLink="/movies" class="btn btn-warning btn-sm mb-3">&larr; Back</a>
 
       @if (loading) {
@@ -12,12 +12,22 @@
         <div class="card shadow-lg border-0 mb-4">
           <div class="row g-0">
             <!-- IMAGEM -->
-            <div
-              class="movie-poster-placeholder d-flex align-items-center justify-content-center text-white"
-            ></div>
+            <div class="col-md-4">
+              <img
+                class="img-fluid h-100 w-100"
+                [src]="'/assets/posters/' + movie.id + '.jpg'"
+                [alt]="movie.title"
+                style="max-height: 360px; object-fit: contain; border-radius: 8px 0 0 8px"
+                onerror="
+                  this.onerror = null;
+                  this.src = '/assets/posters/placeholder.jpg';
+                "
+              />
+            </div>
+
             <!-- INFO DO FILME -->
             <div class="col-md-8">
-              <div class="card-body">
+              <div class="card-body d-flex flex-column justify-content-center">
                 <div class="d-flex justify-content-between align-items-start">
                   <div>
                     <h2 class="card-title text-primary mb-1">{{ movie.title }}</h2>
@@ -27,12 +37,12 @@
                   </div>
                 </div>
 
-                <p class="mt-3 mb-1"><strong>Director:</strong> {{ movie.director }}</p>
-                <p class="mb-2"><strong>Year:</strong> {{ movie.release_year }}</p>
+                <p class="mt-3 mb-1"><strong>Directeur:</strong> {{ movie.director }}</p>
+                <p class="mb-2"><strong> Année:</strong> {{ movie.release_year }}</p>
 
                 <!-- Rating do filme -->
                 <div class="mb-3">
-                  <strong class="me-2">Rating:</strong>
+                  <strong class="me-2">Note:</strong>
                   <span
                     *ngFor="let star of stars"
                     class="fs-5"
@@ -52,13 +62,13 @@
         @if (authService.user?.role === 'user') {
           <div class="card shadow border-0">
             <div class="card-header bg-light">
-              <strong>Your review</strong>
+              <strong>Votre avis</strong>
             </div>
 
             <div class="card-body">
               <!-- Rating do usuário -->
               <div class="mb-3">
-                <label class="form-label fw-semibold">Your rating</label>
+                <label class="form-label fw-semibold">Votre note</label>
                 <div>
                   <span
                     *ngFor="let star of stars"
@@ -71,14 +81,14 @@
                     ★
                   </span>
                   <span class="ms-2 text-muted">
-                    {{ userRating > 0 ? userRating + '/5' : 'Click a star' }}
+                    {{ userRating > 0 ? userRating + '/5' : 'Cliquez pour évaluer' }}
                   </span>
                 </div>
               </div>
 
               <!-- Comentário -->
               <div class="mb-3">
-                <label class="form-label fw-semibold">Your comment</label>
+                <label class="form-label fw-semibold">Commentaire</label>
                 <textarea
                   class="form-control"
                   rows="3"
@@ -92,7 +102,7 @@
                 [disabled]="userRating === 0 && !userComment.trim()"
                 (click)="submitReview()"
               >
-                Save review
+                Enregistrer
               </button>
             </div>
           </div>
