@@ -5,6 +5,10 @@
   border-radius: 0.5rem 0.5rem 0 0;
 }
 
+.movie-poster {
+  display: block;
+}
+
 .badge-category {
   background-color: #ffc107 !important; /* amarelo */
   color: #000 !important; /* texto preto pra contraste */

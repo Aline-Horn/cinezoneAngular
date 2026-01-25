@@ -21,11 +21,12 @@
           <div class="card h-100 text-center">
             <!-- PÔSTER CLICÁVEL -->
             <a [routerLink]="['/movies', movie.id]">
-              <div class="movie-poster-placeholder card-img-top"></div>
-              <!--
-      Quando tiver img real:
-      <img class="card-img-top" [src]="movie.posterUrl" alt="{{ movie.title }}">
-      -->
+              <img
+                class="card-img-top"
+                [src]="'assets/posters/' + movie.id + '.jpg'"
+                [alt]="movie.title"
+                style="height: 240px; object-fit: cover"
+              />
             </a>
 
             <div class="card-body p-2">
@@ -86,7 +87,7 @@
       <!-- Botões -->
       <div class="d-flex align-items-center">
         <button
-          class="btn btn-outline-dark btn-sm me-2"
+          class="btn btn-outline-light btn-sm me-2"
           (click)="prevPage()"
           [disabled]="currentPage === 1"
         >
@@ -96,7 +97,7 @@
         <span>Page {{ currentPage }} / {{ totalPages }}</span>
 
         <button
-          class="btn btn-outline-dark btn-sm ms-2"
+          class="btn btn-outline-light btn-sm ms-2"
           (click)="nextPage()"
           [disabled]="currentPage === totalPages"
         >
