@@ -6,11 +6,13 @@ import { Movie } from '../common/movie.interface';
 import { NgIf, NgFor } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../common/auth-service';
+import { CommentDto } from '../common/movies-service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-movie-detail',
   standalone: true,
-  imports: [RouterLink, NgIf, NgFor, FormsModule],
+  imports: [RouterLink, NgIf, NgFor, FormsModule, DatePipe],
   templateUrl: './movie-detail.html',
   styleUrl: './movie-detail.css',
 })
@@ -25,13 +27,17 @@ export class MovieDetail {
   loading = false;
   movie: Movie | null = null;
 
+  // Comments list
+  comments: CommentDto[] = [];
+  loadingComments = false;
+
   // Categories example
   categories: { [id: number]: string } = {
     1: 'Romance',
     2: 'Drame',
     3: 'Comédie',
     4: 'Thriller',
-    5: 'Science-fiction',
+    5: 'Science-Fiction',
   };
 
   // Review (usuário)
@@ -59,10 +65,29 @@ export class MovieDetail {
       next: (movie) => {
         this.movie = movie;
         this.loading = false;
+        // IMPORTANT: carrega os comentários junto com o filme
+        this.loadComments(id);
       },
       error: () => {
         this.toastr.error('Unable to load the movie.');
         this.loading = false;
+      },
+    });
+  }
+  private loadComments(movieId: number): void {
+    this.loadingComments = true;
+
+    this.moviesService.getComments(movieId).subscribe({
+      next: (res) => {
+        this.comments = res.items ?? [];
+        this.loadingComments = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.comments = [];
+        this.loadingComments = false;
+        // opcional:
+        // this.toastr.error('Unable to load comments.');
       },
     });
   }
@@ -120,7 +145,7 @@ export class MovieDetail {
             this.userRating = 0;
             this.userComment = '';
             // opcional: recarregar dados/ comentários
-            // this.loadComments(movieId);
+            this.loadComments(movieId);
           },
           error: (err) => {
             console.error(err);
