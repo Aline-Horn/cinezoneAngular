@@ -1,9 +1,53 @@
-<div class="p-4">
-  @if(user){
-  <h2>👋 Welcome, {{ user.name }}!</h2>
-  <p>We're happy to see you!</p>
+<div class="p-4 px-3 px-md-4 px-lg-5">
+  @if (user) {
+    <h2>Welcome, {{ user.name }}!</h2>
+    <p>We're happy to see you!</p>
   } @else {
-  <h2>👋 Welcome, Guest!</h2>
-  <p>Please log in to see your profile.</p>
+    <h2>Welcome, Guest!</h2>
+    <p>Please log in to see your profile.</p>
   }
 </div>
+@if (user?.role === 'user') {
+  <div class="mt-4 px-3 px-md-4 px-lg-5">
+    <h3 class="mb-3">Mes favoris</h3>
+
+    @if (favoritesLoading) {
+      <div class="d-flex justify-content-center my-3">
+        <div class="spinner-border" role="status"></div>
+      </div>
+    } @else if (favorites.length === 0) {
+      <p class="text-muted">Aucun favori pour le moment.</p>
+    } @else {
+      <div class="row">
+        @for (movie of favorites; track movie.id) {
+          <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-3">
+            <div class="card h-100 text-center">
+              <a [routerLink]="['/movies', movie.id]" class="text-decoration-none">
+                <img
+                  class="card-img-top"
+                  [src]="'/assets/posters/' + movie.id + '.jpg'"
+                  [alt]="movie.title"
+                  style="height: 220px; object-fit: cover"
+                  onerror="
+                    this.onerror = null;
+                    this.src = '/assets/posters/placeholder.jpg';
+                  "
+                />
+              </a>
+
+              <div class="card-body p-2">
+                <div class="small text-truncate">{{ movie.title }}</div>
+              </div>
+
+              <div class="card-footer bg-transparent border-0 pb-2">
+                <button class="btn btn-sm btn-outline-danger" (click)="removeFavorite(movie.id!)">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

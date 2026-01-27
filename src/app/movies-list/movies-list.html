@@ -34,11 +34,19 @@
                 {{ movie.title }}
               </h6>
 
-              <small class="text-muted d-block mb-1">
-                ({{ movie.release_year }})
-                <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />
-                ({{ movie.rating }})
-              </small>
+              <small class="text-muted d-block mb-1"> ({{ movie.release_year }}) </small>
+
+              <!-- ⭐ Rating em estrelas -->
+              <div class="mb-1">
+                <span
+                  *ngFor="let star of stars"
+                  class="fs-6"
+                  [class.text-warning]="isStarFilled(star, movie.rating)"
+                  [class.text-secondary]="!isStarFilled(star, movie.rating)"
+                >
+                  ★
+                </span>
+              </div>
 
               <span class="badge badge-category">
                 {{ categories[movie.category_id] || 'Unknown' }}

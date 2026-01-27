@@ -53,6 +53,23 @@
                   </span>
                   <span class="ms-2 text-muted">({{ movie.rating }}/5)</span>
                 </div>
+                @if (authService.user?.role === 'user') {
+                  <div class="mt-2">
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      [class.btn-outline-warning]="!isFavorite"
+                      [class.btn-warning]="isFavorite"
+                      [disabled]="favoriteLoading"
+                      (click)="toggleFavorite()"
+                    >
+                      @if (favoriteLoading) {
+                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                      }
+                      ⭐ {{ isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+                    </button>
+                  </div>
+                }
               </div>
             </div>
           </div>

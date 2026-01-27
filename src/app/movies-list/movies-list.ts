@@ -23,6 +23,12 @@ export class MoviesList {
   pageSize = 8; // quantite des films par page
   searchTerm = '';
 
+  stars: number[] = [1, 2, 3, 4, 5];
+
+  isStarFilled(star: number, rating: number): boolean {
+    return star <= Math.round(rating); // ex: 2.3 -> 2
+  }
+
   constructor(
     private moviesService: MoviesService,
     private toastr: ToastrService, //messages rapides (toasts) à l'utilisateur (succès ou l'erreur); il faut faire dans le terminal npm install ngx-toastr; npm install @angular/animations
