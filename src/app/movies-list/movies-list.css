@@ -33,3 +33,16 @@
 .btn-edit:hover {
   background-color: #008bbf !important; /* tom mais escuro */
 }
+
+/*Buttons affichage */
+@media (max-width: 576px) {
+  .pagination-left,
+  .pagination-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pagination-left span {
+    font-size: 0.9rem;
+  }
+}
