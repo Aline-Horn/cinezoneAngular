@@ -8,6 +8,8 @@ import { Register } from './register/register';
 import { Profile } from './profile/profile';
 import { authGuard } from './common/auth.guard';
 import { adminGuard } from './common/admin.guard';
+import { MentionsLegales } from './mentions-legales/mentions-legales';
+import { Cgu } from './cgu/cgu';
 
 export const routes: Routes = [
   { path: '', component: Home }, //commencer pour le routes plus spécifiques (fixes : création, connexion, profil, etc.); ensuite, routes avec paramètres (:id, :slug, etc.); le dernier mettre le caractère générique **.
@@ -19,5 +21,7 @@ export const routes: Routes = [
   { path: '', redirectTo: 'profile', pathMatch: 'full' },
   { path: 'movies/:id', component: MovieDetail },
   { path: 'movies/:id/edit', component: MovieForm, canActivate: [adminGuard] },
+  { path: 'mentions-legales', component: MentionsLegales },
+  { path: 'cgu', component: Cgu },
   { path: '**', redirectTo: '' }, //redirige vers la route d'origine (route vide).
 ];
