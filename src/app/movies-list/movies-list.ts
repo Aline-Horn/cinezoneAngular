@@ -5,10 +5,11 @@ import { MoviesService } from '../common/movies-service';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from '../common/auth-service';
 import { ActivatedRoute } from '@angular/router';
+import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-movies-list',
-  imports: [RouterLink], //RouterLink est la directive Angular Router utilisée dans le modèle pour créer des liens de navigation sans recharger la page.
+  imports: [RouterLink, NgFor], //RouterLink est la directive Angular Router utilisée dans le modèle pour créer des liens de navigation sans recharger la page.
   templateUrl: './movies-list.html',
   styleUrl: './movies-list.css',
 })
@@ -22,12 +23,6 @@ export class MoviesList {
   currentPage = 1;
   pageSize = 8; // quantite des films par page
   searchTerm = '';
-
-  stars: number[] = [1, 2, 3, 4, 5];
-
-  isStarFilled(star: number, rating: number): boolean {
-    return star <= Math.round(rating); // ex: 2.3 -> 2
-  }
 
   constructor(
     private moviesService: MoviesService,

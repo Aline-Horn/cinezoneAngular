@@ -29,6 +29,11 @@ export class MovieForm {
     { id: 5, label: 'Science fiction' },
   ];
 
+  // ======== POSTER (UI ONLY) ========
+  posterPreview: string = '/assets/posters/placeholder.jpg';
+  selectedPosterFile: File | null = null;
+  selectedPosterName = '';
+
   isEditing: boolean = false; //indique si le formulaire est en mode édition (vrai) ou en mode création (faux).
   stars: number[] = [1, 2, 3, 4, 5];
 
@@ -62,10 +67,33 @@ export class MovieForm {
       }
     });
   }
+  // ======== POSTER HANDLERS ========
+  onPosterSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
 
-  setRating(star: number): void {
-    this.movie.rating = star;
+    this.selectedPosterFile = file;
+    this.selectedPosterName = file?.name ?? '';
+
+    if (!file) {
+      this.posterPreview = '/assets/posters/placeholder.jpg';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => (this.posterPreview = reader.result as string);
+    reader.readAsDataURL(file);
   }
+
+  resetPoster(): void {
+    this.selectedPosterFile = null;
+    this.selectedPosterName = '';
+    this.posterPreview = '/assets/posters/placeholder.jpg';
+  }
+
+  /*setRating(star: number): void {
+    this.movie.rating = star;
+  }*/
 
   onSubmit(): void {
     // s'il ya un identifiant, je suis en update
