@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../common/auth-service';
 import { CommentDto } from '../common/movies-service';
 import { DatePipe } from '@angular/common';
+import { FavoritesService } from '../common/favorites.service';
 
 @Component({
   selector: 'app-movie-detail',
@@ -17,11 +18,14 @@ import { DatePipe } from '@angular/common';
   styleUrl: './movie-detail.css',
 })
 export class MovieDetail {
+  isFavorite: boolean = false;
+  favoriteLoading: boolean = false;
   constructor(
     private route: ActivatedRoute,
     private moviesService: MoviesService,
     private toastr: ToastrService,
     public authService: AuthService,
+    private favoritesService: FavoritesService,
   ) {}
 
   loading = false;
@@ -67,7 +71,14 @@ export class MovieDetail {
         this.loading = false;
         // IMPORTANT: carrega os comentários junto com o filme
         this.loadComments(id);
+        // Carrega estado de favorito (somente user logado)
+        if (this.authService.user?.role === 'user') {
+          this.loadFavoriteState();
+        } else {
+          this.isFavorite = false;
+        }
       },
+
       error: () => {
         this.toastr.error('Unable to load the movie.');
         this.loading = false;
@@ -88,6 +99,42 @@ export class MovieDetail {
         this.loadingComments = false;
         // opcional:
         // this.toastr.error('Unable to load comments.');
+      },
+    });
+  }
+
+  private loadFavoriteState(): void {
+    if (!this.movie) return;
+
+    this.favoritesService.list().subscribe({
+      next: (favs) => {
+        this.isFavorite = favs.some((m) => m.id === this.movie!.id);
+      },
+      error: () => {
+        // se falhar, não bloqueia a página
+        this.isFavorite = false;
+      },
+    });
+  }
+
+  toggleFavorite(): void {
+    if (!this.movie) return;
+
+    this.favoriteLoading = true;
+
+    const req$ = this.isFavorite
+      ? this.favoritesService.remove(this.movie.id!)
+      : this.favoritesService.add(this.movie.id!);
+
+    req$.subscribe({
+      next: () => {
+        this.isFavorite = !this.isFavorite;
+        this.favoriteLoading = false;
+        this.toastr.success(this.isFavorite ? 'Added to favorites' : 'Removed from favorites');
+      },
+      error: () => {
+        this.favoriteLoading = false;
+        this.toastr.error('Unable to update favorites');
       },
     });
   }
@@ -162,8 +209,10 @@ export class MovieDetail {
     if (saveRating) {
       saveRating.subscribe({
         next: () => {
-          // opcional: atualizar média no card
-          this.loadMovie(movieId);
+          this.moviesService.getMovie(movieId).subscribe({
+            next: (updatedMovie) => (this.movie = updatedMovie),
+            error: () => {},
+          });
           afterRating();
         },
         error: (err) => {

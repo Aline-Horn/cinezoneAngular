@@ -34,11 +34,7 @@
                 {{ movie.title }}
               </h6>
 
-              <small class="text-muted d-block mb-1">
-                ({{ movie.release_year }})
-                <img src="https://twemoji.maxcdn.com/v/latest/svg/2b50.svg" width="13" />
-                ({{ movie.rating }})
-              </small>
+              <small class="text-muted d-block mb-1"> ({{ movie.release_year }}) </small>
 
               <span class="badge badge-category">
                 {{ categories[movie.category_id] || 'Unknown' }}
