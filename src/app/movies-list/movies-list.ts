@@ -103,19 +103,21 @@ export class MoviesList {
   }
 
   //fonction delete
-  deleteMovie(id: number): void {
+  deleteMovie(id: number, title?: string): void {
     //reçoit l'ID du film que l'utilisateur a cliqué pour la supprimer.
-    if (confirm())
-      this.moviesService.deleteMovie(id).subscribe({
-        //appelle l'API backend pour supprimer le film avec cet identifiant.
-        next: () => {
-          //on ajoute l´identifiant movie à la liste des movies supprimés
-          this.deletedMovies.push(id);
-          this.toastr.success('The movie was deleted');
-        },
-        error: () => {
-          this.toastr.error('Error deleting movie.');
-        },
-      });
+    const ok = confirm(`Voulez-vous vraiment supprimer « ${title} » ?`);
+    if (!ok) return;
+
+    this.moviesService.deleteMovie(id).subscribe({
+      //appelle l'API backend pour supprimer le film avec cet identifiant.
+      next: () => {
+        //on ajoute l´identifiant movie à la liste des movies supprimés
+        this.deletedMovies.push(id);
+        this.toastr.success('Film supprimé');
+      },
+      error: () => {
+        this.toastr.error('Erreur lors de la suppression');
+      },
+    });
   }
 }

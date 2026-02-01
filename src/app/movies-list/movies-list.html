@@ -10,7 +10,7 @@
 
   <!-- Botão "New movie" só se conectado -->
   @if (authService.user?.role === 'admin') {
-    <a routerLink="/movies/create" class="btn btn-sm btn-success m-1">New movie</a>
+    <a routerLink="/movies/create" class="btn btn-sm btn-new-movie m-1">New movie</a>
   }
 
   <!-- GRID DE CARDS -->
@@ -48,7 +48,10 @@
                   >Edit</a
                 >
 
-                <button (click)="deleteMovie(movie.id!)" class="btn btn-sm btn-delete m-1">
+                <button
+                  (click)="deleteMovie(movie.id!, movie.title)"
+                  class="btn btn-sm btn-delete m-1"
+                >
                   Delete
                 </button>
               }

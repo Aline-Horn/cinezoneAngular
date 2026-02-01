@@ -14,24 +14,31 @@
   color: #000 !important; /* texto preto pra contraste */
 }
 
+.btn-new-movie {
+  background-color: #1e7e34; /* vert plus foncé – accessible */
+  color: #ffffff;
+}
+
+.btn-new-movie:hover {
+  background-color: #19692c;
+}
+
 .btn-delete {
-  background-color: #ff5722 !important;
-  border: none !important;
+  background-color: #b02a37 !important;
   color: #fff !important;
 }
 
 .btn-delete:hover {
-  background-color: #e64a19 !important; /* tom mais escuro no hover */
+  background-color: #842029 !important; /* tom mais escuro no hover */
 }
 
 .btn-edit {
-  background-color: #00a8e8 !important;
-  border: none !important;
+  background-color: #084298 !important;
   color: #fff !important;
 }
 
 .btn-edit:hover {
-  background-color: #008bbf !important; /* tom mais escuro */
+  background-color: #052c65 !important; /* tom mais escuro */
 }
 
 /*Buttons affichage */
