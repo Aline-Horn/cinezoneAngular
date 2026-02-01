@@ -30,7 +30,7 @@ export class MovieForm {
   ];
 
   // ======== POSTER (UI ONLY) ========
-  posterPreview: string = '/assets/posters/placeholder.jpg';
+  posterPreview: string | null = null;
   selectedPosterFile: File | null = null;
   selectedPosterName = '';
 
@@ -76,7 +76,7 @@ export class MovieForm {
     this.selectedPosterName = file?.name ?? '';
 
     if (!file) {
-      this.posterPreview = '/assets/posters/placeholder.jpg';
+      this.posterPreview = null;
       return;
     }
 
@@ -88,7 +88,7 @@ export class MovieForm {
   resetPoster(): void {
     this.selectedPosterFile = null;
     this.selectedPosterName = '';
-    this.posterPreview = '/assets/posters/placeholder.jpg';
+    this.posterPreview = null;
   }
 
   /*setRating(star: number): void {
