@@ -3,20 +3,17 @@
     <img src="assets/images/logo.png" alt="Cinezone" class="logo-nav me-2" />
   </a>
 
-  <span
-    class="navbar-text fw-bold fst-italic text-dark position-absolute top-50 start-50 translate-middle d-none d-lg-block"
-  >
-    ★ Explorez. Découvrez. Donnez votre avis. ★
-  </span>
+  <div class="d-none d-lg-flex flex-fill justify-content-center">
+    <span class="navbar-text fw-bold fst-italic text-dark d-none d-lg-block slogan-center-force">
+      ★ Explorez. Découvrez. Donnez votre avis. ★
+    </span>
+  </div>
 
   <button
-    class="navbar-toggler"
+    class="navbar-toggler d-lg-none"
     type="button"
     data-bs-toggle="collapse"
-    data-bs-target="#navbarSupportedContent"
-    aria-controls="navbarSupportedContent"
-    aria-expanded="false"
-    aria-label="Toggle navigation"
+    data-bs-target="#navbarContent"
   >
     <span class="navbar-toggler-icon"></span>
   </button>
@@ -40,7 +37,7 @@
 
       <ul class="navbar-nav ms-auto">
         @if (authService.user) {
-          <!-- Usuário logado: Profil + Logout -->
+          <!-- Usuário logado: Profil et Logout -->
           <li class="nav-item dropdown">
             <a
               class="nav-link dropdown-toggle"
@@ -58,7 +55,7 @@
             </ul>
           </li>
         } @else {
-          <!-- Usuário não logado: Login + SignUp -->
+          <!-- User pas connecté: Login + SignUp -->
           <li class="nav-item dropdown">
             <a
               class="nav-link dropdown-toggle"

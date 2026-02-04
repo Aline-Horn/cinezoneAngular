@@ -20,8 +20,8 @@
           />
 
           <!-- on affiche l'erreur que si l'input a été touché-->
-          @if(nameRef.touched && nameRef.errors){
-          <div class="alert alert-danger mt-1 py-1">Entrez votre nom</div>
+          @if (nameRef.touched && nameRef.errors) {
+            <div class="alert alert-danger mt-1 py-1">Entrez votre nom</div>
           }
         </div>
 
@@ -39,8 +39,8 @@
             placeholder="exemple@email.com"
           />
           <!-- on affiche l'erreur que si l'input a été touché-->
-          @if(emailRef.touched && emailRef.errors){
-          <div class="alert alert-danger mt-1 py-1">Veuillez entrer un email valide</div>
+          @if (emailRef.touched && emailRef.errors) {
+            <div class="alert alert-danger mt-1 py-1">Veuillez entrer un email valide</div>
           }
         </div>
 
@@ -57,13 +57,20 @@
             minlength="10"
             placeholder="10 caractères minimum"
           />
+          <!-- message d’orientation (toujours visible) -->
+          <small class="text-light fst-italic">
+            Le mot de passe doit contenir au minimum 10 caractères.
+          </small>
           <!-- on affiche l'erreur que si l'input a été touché-->
 
-          @if(passwordRef.touched && passwordRef.errors){ @if(passwordRef.errors['required']){
-          <div class="alert alert-danger mt-1 py-1">Mot de passe obligatoire</div>
-          } @if(passwordRef.errors['minlength']){
-          <div class="alert alert-danger mt-1 py-1">Minimum 10 caractères</div>
-          } }
+          @if (passwordRef.touched && passwordRef.errors) {
+            @if (passwordRef.errors['required']) {
+              <div class="alert alert-danger mt-1 py-1">Mot de passe obligatoire</div>
+            }
+            @if (passwordRef.errors['minlength']) {
+              <div class="alert alert-danger mt-1 py-1">Minimum 10 caractères</div>
+            }
+          }
         </div>
 
         <!-- Confirm password -->
@@ -79,8 +86,8 @@
             minlength="10"
           />
 
-          @if(confirmRef.touched && confirmPassword && confirmPassword !== credentials.password){
-          <div class="alert alert-danger mt-1 py-1">Les mots de passe ne correspondent pas</div>
+          @if (confirmRef.touched && confirmPassword && confirmPassword !== credentials.password) {
+            <div class="alert alert-danger mt-1 py-1">Les mots de passe ne correspondent pas</div>
           }
         </div>
 

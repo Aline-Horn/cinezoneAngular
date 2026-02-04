@@ -3,3 +3,13 @@
   width: auto;
   object-fit: contain;
 }
+
+@media (min-width: 1200px) {
+  .slogan-center-force {
+    position: relative;
+    left: 65%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
