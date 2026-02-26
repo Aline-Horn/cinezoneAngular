@@ -184,7 +184,8 @@ export class MovieDetail {
     }
 
     // 1) Se tem rating, salva rating (MySQL)
-    const saveRating = hasRating ? this.moviesService.rateMovie(movieId, rating) : null;
+    const saveRating =
+      hasRating && !this.ratingLocked ? this.moviesService.rateMovie(movieId, rating) : null;
 
     // 2) Se tem comentário, salva comentário (Mongo)
     const saveComment = hasComment ? this.moviesService.addComment(movieId, comment) : null;
@@ -211,10 +212,9 @@ export class MovieDetail {
       if (saveComment) {
         saveComment.subscribe({
           next: () => {
-            this.toastr.success('Review saved!');
+            this.toastr.success(saveRating ? 'Review saved!' : 'Comment saved!');
             this.userRating = 0;
             this.userComment = '';
-            // opcional: recarregar dados/ comentários
             this.loadComments(movieId);
           },
           error: (err) => {
@@ -249,7 +249,10 @@ export class MovieDetail {
             // Já avaliou esse filme
             this.hasRatedThisMovie = true;
             this.ratingLocked = true;
-            this.toastr.info('You have already rated this movie.');
+
+            // só mostra se ele realmente tentou enviar rating
+            if (hasRating) this.toastr.info('You have already rated this movie.');
+
             submitOnlyComment();
             return;
           } else {

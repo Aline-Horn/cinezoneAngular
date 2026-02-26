@@ -66,7 +66,7 @@
                       @if (favoriteLoading) {
                         <span class="spinner-border spinner-border-sm me-2" role="status"></span>
                       }
-                      ⭐ {{ isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+                      ★ {{ isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
                     </button>
                   </div>
                 }
@@ -99,13 +99,8 @@
                   >
                     ★
                   </span>
-
                   <span class="ms-2 text-muted">
-                    @if (ratingLocked) {
-                      Vous avez déjà noté ce film.
-                    } @else {
-                      {{ userRating > 0 ? userRating + '/5' : 'Cliquez pour évaluer' }}
-                    }
+                    {{ userRating > 0 ? userRating + '/5' : 'Cliquez pour évaluer' }}
                   </span>
                 </div>
               </div>
