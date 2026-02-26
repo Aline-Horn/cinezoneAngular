@@ -34,23 +34,21 @@ export class AuthService {
       }),
     );
   } */
-  // LOGIN (POST /login); return l´utilisateur et fait l´autentification cookie httpOnly
+  // Authentification utilisateur avec récupération du profil
   login(data: LoginUser): Observable<User> {
-    //interface LoginUser (email et password)
     return this.http
       .post<User>(`${this.baseUrl}/login`, data, {
-        //data de type login (envoie email et password)
-        withCredentials: true,
+        withCredentials: true, // transmission du cookie httpOnly
       })
 
       .pipe(
-        // Depois do login OK, chama /profile
+        // Enchaînement : récupération du profil après authentification
         switchMap(() =>
           this.http.get<User>(`${this.baseUrl}/profile`, {
             withCredentials: true,
           }),
         ),
-        // Salva o user (com role) no service
+        // Mise à jour de l’état global utilisateur
         tap({
           next: (user) => (this.user = user),
           error: () => (this.user = null),
@@ -78,7 +76,6 @@ export class AuthService {
     return this.http.get<void>(`${this.baseUrl}/logout`, { withCredentials: true }).pipe(
       tap(() => {
         this.user = null;
-        console.log('Logout done');
       }),
     );
   }

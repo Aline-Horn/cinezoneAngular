@@ -49,6 +49,10 @@ export class MovieDetail {
   userRating: number = 0;
   userComment: string = '';
 
+  // Controle de unicité de la note
+  hasRatedThisMovie: boolean = false;
+  ratingLocked: boolean = false;
+
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
       const id = Number(params.get('id'));
@@ -140,7 +144,9 @@ export class MovieDetail {
   }
 
   // Selecionar estrelas
+  // Selecionar estrelas
   setRating(value: number): void {
+    if (this.ratingLocked) return; // bloqueia nova avaliação
     this.userRating = value;
   }
 
@@ -183,6 +189,23 @@ export class MovieDetail {
     // 2) Se tem comentário, salva comentário (Mongo)
     const saveComment = hasComment ? this.moviesService.addComment(movieId, comment) : null;
 
+    // Submit apenas comentario
+    const submitOnlyComment = () => {
+      if (!saveComment) return;
+
+      saveComment.subscribe({
+        next: () => {
+          this.toastr.success('Comment saved!');
+          this.userComment = '';
+          this.loadComments(movieId);
+        },
+        error: (err) => {
+          console.error(err);
+          this.toastr.error('Comment failed to save.');
+        },
+      });
+    };
+
     // Executa rating primeiro (se existir), depois comment (se existir)
     const afterRating = () => {
       if (saveComment) {
@@ -217,9 +240,21 @@ export class MovieDetail {
         },
         error: (err) => {
           console.error(err);
-          if (err.status === 401) this.toastr.error('Please login.');
-          else if (err.status === 403) this.toastr.error('Only users can review.');
-          else this.toastr.error('Failed to save rating.');
+
+          if (err.status === 401) {
+            this.toastr.error('Please login.');
+          } else if (err.status === 403) {
+            this.toastr.error('Only users can review.');
+          } else if (err.status === 409) {
+            // Já avaliou esse filme
+            this.hasRatedThisMovie = true;
+            this.ratingLocked = true;
+            this.toastr.info('You have already rated this movie.');
+            submitOnlyComment();
+            return;
+          } else {
+            this.toastr.error('Failed to save rating.');
+          }
         },
       });
     } else {

@@ -41,12 +41,11 @@ export class MoviesList {
   };
 
   ngOnInit(): void {
-    // Les données sont chargées (appel d'API, préparation de listes, etc.). Angular appelle automatiquement cette méthode a partir de la création et de l'initialisation du composant.
+    // Chargement du catalogue via API
     this.moviesService.getMovies().subscribe({
-      //getMovies() renvoie un Observable<Movie[]> qui émet la liste des films provenant du backend; 'subscribe' signifie : « lorsque la réponse arrive, exécutez cette fonction ici ».
-      next: (data) => (this.movies = data), //au moment que la réponse de l'API arrive, le tableau de films du composant reçoit les films;
+      next: (data) => (this.movies = data), // mise à jour de l’affichage
       error: () => {
-        this.toastr.error('Error server'); //s'il y a une erreur (API ne marche pas), un toast d'erreur apparaît.
+        this.toastr.error('Error server'); // gestion d’erreur
       },
     });
 
@@ -104,15 +103,14 @@ export class MoviesList {
 
   //fonction delete
   deleteMovie(id: number, title?: string): void {
-    //reçoit l'ID du film que l'utilisateur a cliqué pour la supprimer.
+    // Déclenche une confirmation avant suppression
     const ok = confirm(`Voulez-vous vraiment supprimer « ${title} » ?`);
     if (!ok) return;
 
+    // Suppression du film via API
     this.moviesService.deleteMovie(id).subscribe({
-      //appelle l'API backend pour supprimer le film avec cet identifiant.
       next: () => {
-        //on ajoute l´identifiant movie à la liste des movies supprimés
-        this.deletedMovies.push(id);
+        this.deletedMovies.push(id); 
         this.toastr.success('Film supprimé');
       },
       error: () => {

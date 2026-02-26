@@ -4,7 +4,7 @@
       <h2 class="text-center mb-4 text-uppercase text-light">Créez votre compte</h2>
 
       <form novalidate (ngSubmit)="registerForm.valid && register()" #registerForm="ngForm">
-        <!-- novalidate permet d'empecher le rechargement de la page -->
+      
 
         <!-- Name -->
         <div class="mb-3">
@@ -57,12 +57,12 @@
             minlength="10"
             placeholder="10 caractères minimum"
           />
-          <!-- message d’orientation (toujours visible) -->
+          
+          <!-- Message d’information affiché en permanence -->
           <small class="text-light fst-italic">
             Le mot de passe doit contenir au minimum 10 caractères.
           </small>
-          <!-- on affiche l'erreur que si l'input a été touché-->
-
+          <!-- Affichage conditionnel des messages d’erreur après interaction utilisateur -->
           @if (passwordRef.touched && passwordRef.errors) {
             @if (passwordRef.errors['required']) {
               <div class="alert alert-danger mt-1 py-1">Mot de passe obligatoire</div>

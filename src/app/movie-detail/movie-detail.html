@@ -16,7 +16,7 @@
               <img
                 class="img-fluid h-100 w-100"
                 [src]="'/assets/posters/' + movie.id + '.jpg'"
-                [alt]="movie.title"
+                [alt]="'Affiche du film ' + movie.title"
                 style="max-height: 360px; object-fit: contain; border-radius: 8px 0 0 8px"
                 onerror="
                   this.onerror = null;
@@ -86,22 +86,35 @@
               <!-- Rating do usuário -->
               <div class="mb-3">
                 <label class="form-label fw-semibold">Votre note</label>
+
                 <div>
                   <span
                     *ngFor="let star of stars"
                     class="fs-4 me-1"
-                    style="cursor: pointer"
+                    [style.cursor]="ratingLocked ? 'not-allowed' : 'pointer'"
+                    [class.opacity-50]="ratingLocked"
                     [class.text-warning]="star <= userRating"
                     [class.text-secondary]="star > userRating"
                     (click)="setRating(star)"
                   >
                     ★
                   </span>
+
                   <span class="ms-2 text-muted">
-                    {{ userRating > 0 ? userRating + '/5' : 'Cliquez pour évaluer' }}
+                    @if (ratingLocked) {
+                      Vous avez déjà noté ce film.
+                    } @else {
+                      {{ userRating > 0 ? userRating + '/5' : 'Cliquez pour évaluer' }}
+                    }
                   </span>
                 </div>
               </div>
+
+              @if (hasRatedThisMovie) {
+                <div class="alert alert-info py-2 mt-2 mb-0">
+                  Vous avez déjà noté ce film. Vous pouvez toutefois publier un commentaire.
+                </div>
+              }
 
               <!-- Comentário -->
               <div class="mb-3">
