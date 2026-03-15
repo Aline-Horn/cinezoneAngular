@@ -21,7 +21,7 @@ export class MoviesList {
   // Barre de pages suivqnt en
   // t precedent
   currentPage = 1;
-  pageSize = 8; // quantite des films par page
+  pageSize = 12; // quantite des films par page
   searchTerm = '';
 
   constructor(
@@ -110,7 +110,7 @@ export class MoviesList {
     // Suppression du film via API
     this.moviesService.deleteMovie(id).subscribe({
       next: () => {
-        this.deletedMovies.push(id); 
+        this.deletedMovies.push(id);
         this.toastr.success('Film supprimé');
       },
       error: () => {
