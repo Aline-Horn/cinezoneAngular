@@ -54,6 +54,11 @@ export class MoviesList {
       this.currentPage = 1;
     });
   }
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    img.onerror = null;
+    img.src = 'assets/posters/placeholder.jpg';
+  }
 
   // Films visibles (sem os deletados)
   get visibleMovies(): Movie[] {

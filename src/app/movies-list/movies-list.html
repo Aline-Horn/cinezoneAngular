@@ -26,6 +26,7 @@
                 [src]="'assets/posters/' + movie.id + '.jpg'"
                 [alt]="'Affiche du film ' + movie.title"
                 style="height: 240px; object-fit: cover"
+                (error)="onImageError($event)"
               />
             </a>
 
