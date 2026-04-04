@@ -8,7 +8,6 @@ body {
   color: #ffffff !important;
 }
 
-/* Manter texto dos cards legível */
 .card,
 .card * {
   color: #000 !important;
