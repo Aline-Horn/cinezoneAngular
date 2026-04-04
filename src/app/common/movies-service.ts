@@ -23,7 +23,7 @@ export class MoviesService {
 
   //Liste movies
   getMovies(): Observable<Movie[]> {
-    //méthode getMovies() - stocke et renvoie la liste; observable est comme une boîte 'magique' qui trasmettre des données ; il se produit seulement quand il y a um "subscribe" dans le fichiers composant.ts.
+    //méthode getMovies() - stocke et renvoie la liste; observable est comme une boîte qui transmettre des données ; il se produit seulement quand il y a um "subscribe" dans le fichiers composant.ts.
     return this.http.get<Movie[]>(`${this.baseUrl}/movies`);
   }
 

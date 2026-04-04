@@ -1,11 +1,11 @@
-/* Fundo com imagem */
+/* Background login avec image */
 .login-bg {
   background: url('/assets/images/bg3.jpg') center/cover no-repeat;
   min-height: 100vh;
   position: relative;
 }
 
-/* Camada escura */
+/* Overlay background login */
 .login-overlay {
   background: rgba(0, 0, 0, 0.6);
   min-height: 100vh;
@@ -14,7 +14,7 @@
   justify-content: center;
 }
 
-/* Caixa central */
+/* Boite central login */
 .login-container {
   background: rgba(0, 0, 0, 0.75);
   padding: 40px 30px;
@@ -38,18 +38,18 @@
   box-shadow: 0 0 8px rgba(255, 193, 7, 0.7);
 }
 
-/* Texto */
+/* Texte login */
 .login-container label {
   font-weight: 600;
 }
 
-/* Botão */
+/* Button */
 .btn-warning {
   background-color: #ffc107 !important;
   border: none;
 }
 
-/* Link */
+/* Lien */
 .login-container a:hover {
   text-decoration: underline;
 }

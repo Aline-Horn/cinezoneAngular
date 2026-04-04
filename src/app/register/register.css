@@ -1,11 +1,9 @@
-/* Fundo com imagem */
 .signup-bg {
   background: url('/assets/images/bg3.jpg') center/cover no-repeat;
   min-height: 100vh;
   position: relative;
 }
 
-/* Camada preta opaca */
 .signup-overlay {
   background: rgba(0, 0, 0, 0.6);
   min-height: 100vh;
@@ -14,14 +12,14 @@
   justify-content: center;
 }
 
-/* Formulário central */
+/* Formulaire central */
 .signup-container {
   background: rgba(0, 0, 0, 0.75);
   padding: 40px 30px;
   border-radius: 12px;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
 /* Inputs */
@@ -38,18 +36,18 @@
   box-shadow: 0 0 8px rgba(255, 193, 7, 0.7);
 }
 
-/* Textos */
+/* Textes */
 .signup-container label {
   font-weight: 600;
 }
 
-/* Botão */
+/* Button */
 .btn-warning {
   background-color: #ffc107 !important;
   border: none;
 }
 
-/* Link */
+/* Lien */
 .signup-container a:hover {
   text-decoration: underline;
 }

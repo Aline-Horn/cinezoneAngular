@@ -26,10 +26,8 @@ export class Navbar {
 
   onSearch(): void {
     const term = this.searchTerm.trim();
-    // aqui você decide pra onde ir com o termo de busca
     this.router.navigate(['/movies'], { queryParams: { q: term } });
 
-    // se quiser limpar o campo depois:
     // this.searchTerm = '';
   }
 }

@@ -1,6 +1,6 @@
 .movie-poster-placeholder {
   width: 100%;
-  aspect-ratio: 2 / 3; /* formato poster vertical */
+  aspect-ratio: 2 / 3; /* format poster vertical */
   background-color: #e9ecef;
   border-radius: 0.5rem 0.5rem 0 0;
 }
@@ -10,12 +10,12 @@
 }
 
 .badge-category {
-  background-color: #ffc107 !important; /* amarelo */
-  color: #000 !important; /* texto preto pra contraste */
+  background-color: #ffc107 !important;
+  color: #000 !important;
 }
 
 .btn-new-movie {
-  background-color: #1e7e34; /* vert plus foncé – accessible */
+  background-color: #1e7e34; /* vert plus foncé – accessibilité */
   color: #ffffff;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .btn-delete:hover {
-  background-color: #842029 !important; /* tom mais escuro no hover */
+  background-color: #842029 !important;
 }
 
 .btn-edit {
@@ -38,7 +38,7 @@
 }
 
 .btn-edit:hover {
-  background-color: #052c65 !important; /* tom mais escuro */
+  background-color: #052c65 !important;
 }
 
 /*Buttons affichage */

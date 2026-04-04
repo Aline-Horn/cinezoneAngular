@@ -18,10 +18,9 @@ export class MoviesList {
   errorMessage = '';
   deletedMovies: number[] = []; //stocke les identifiants des films déjà supprimés; ce qui permet de masquer ces éléments à l'écran (en utilisant @if (!deletedMovies.includes(movie.id!)) dans le movies.list.html.
 
-  // Barre de pages suivqnt en
-  // t precedent
+  // Barre de pages suivant
   currentPage = 1;
-  pageSize = 12; // quantite des films par page
+  pageSize = 12; // quantité des films par page
   searchTerm = '';
 
   constructor(
@@ -60,7 +59,7 @@ export class MoviesList {
     img.src = 'assets/posters/placeholder.jpg';
   }
 
-  // Films visibles (sem os deletados)
+  // Films visibles (sans les supprimés)
   get visibleMovies(): Movie[] {
     if (!this.movies) return [];
 
@@ -106,7 +105,7 @@ export class MoviesList {
     this.currentPage = 1; // return page initial
   }
 
-  //fonction delete
+  // Fonction delete
   deleteMovie(id: number, title?: string): void {
     // Déclenche une confirmation avant suppression
     const ok = confirm(`Voulez-vous vraiment supprimer « ${title} » ?`);

@@ -1,9 +1,10 @@
-import { CanActivateFn, Router } from "@angular/router";
-import { AuthService } from "./auth-service";
-import { inject } from "@angular/core";
-import { catchError, map, of } from "rxjs";
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from './auth-service';
+import { inject } from '@angular/core';
+import { catchError, map, of } from 'rxjs';
 
-export const authGuard: CanActivateFn = () => { //authGuard : consulte le backend et autorise uniquement l'accès aux routes protégées si profile() indique que l´user est connecté.
+export const authGuard: CanActivateFn = () => {
+  //authGuard : consulte le backend et autorise uniquement l'accès aux routes protégées si profile() indique que l´user est connecté.
   const auth = inject(AuthService);
   const router = inject(Router);
 
@@ -15,6 +16,6 @@ export const authGuard: CanActivateFn = () => { //authGuard : consulte le backen
       router.navigate(['/login']); // si pas connecté, on redirige
       // retourne un observable qui contient false
       return of(false); // et on bloque l'accès
-    })
+    }),
   );
 };

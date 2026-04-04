@@ -8,20 +8,22 @@ import { ToastrService } from 'ngx-toastr';
   selector: 'app-register',
   imports: [FormsModule, RouterLink],
   templateUrl: './register.html',
-  styleUrl: './register.css'
+  styleUrl: './register.css',
 })
 export class Register {
-credentials = { name: '', email: '', password: ''}; //objet qui stocke les valeurs insérées dans le formulaire (lié via [(ngModel)]).
-confirmPassword = ''; //champ de formulaire supplémentaire
+  credentials = { name: '', email: '', password: '' }; //objet qui stocke les valeurs insérées dans le formulaire (lié via [(ngModel)]).
+  confirmPassword = ''; //champ de formulaire supplémentaire
 
-  constructor( //reçois des services prêts
+  constructor(
+    //reçois des services prêts
     private auth: AuthService, //se communique avec le backend
     private router: Router, //utilisé pour directionner la route
-    private toastr: ToastrService //ngx-toastr, affiche des notifications de réussite ou d'erreur.
+    private toastr: ToastrService, //ngx-toastr, affiche des notifications de réussite ou d'erreur.
   ) {}
 
   register() {
-    if (this.credentials.password !== this.confirmPassword) { //valide si le mot de passe et la confirmation du mot de passe sont identiques.
+    if (this.credentials.password !== this.confirmPassword) {
+      //valide si le mot de passe et la confirmation du mot de passe sont identiques.
       this.toastr.error('Passwords do not match'); //Sinon, il affiche une erreur toastr et fait un retour.
       return;
     }
@@ -34,8 +36,7 @@ confirmPassword = ''; //champ de formulaire supplémentaire
       error: (err) => {
         console.error(err);
         this.toastr.error('Unable to create account');
-      }
+      },
     });
-  } }
-
-    //{if(passwords correspond){on appel le service}else{toast erreur }
+  }
+}

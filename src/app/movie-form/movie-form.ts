@@ -46,9 +46,9 @@ export class MovieForm {
   ) {}
 
   ngOnInit(): void {
-    // on récupère le service qui donne accès au param de l'url
+    // récuper le service qui donne accès au param de l'url
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-      // dans la liste de mes param, il faut récupèrer l'id et je le convertir en number (de base, c'est un string)
+      // dans la liste de mes param, il faut récupèrer l'id et le convertir en number (de base, c'est un string)
       const id = Number(params.get('id'));
       // Si l'id existe
       if (id) {
@@ -67,7 +67,7 @@ export class MovieForm {
       }
     });
   }
-  // ======== POSTER HANDLERS ========
+  // Poster handlers
   onPosterSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
@@ -96,7 +96,7 @@ export class MovieForm {
   }*/
 
   onSubmit(): void {
-    // s'il ya un identifiant, je suis en update
+    // s’il y a un identifiant, il s’agit d’une mise à jour
     if (this.movie.id) {
       this.updateMovie();
     } else {

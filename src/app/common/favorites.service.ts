@@ -11,9 +11,9 @@ export class FavoritesService {
 
   constructor(private http: HttpClient) {}
 
-  /**
-   * Add a movie to favorites (current logged user)
-   * POST /favorites/:movieId
+  /*
+   Add a movie to favorites (current logged user)
+   POST /favorites/:movieId
    */
   add(movieId: number): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(
@@ -24,8 +24,8 @@ export class FavoritesService {
   }
 
   /**
-   * Remove a movie from favorites (current logged user)
-   * DELETE /favorites/:movieId
+   Remove a movie from favorites (current logged user)
+   DELETE /favorites/:movieId
    */
   remove(movieId: number): Observable<{ message: string }> {
     return this.http.delete<{ message: string }>(`${this.baseUrl}/favorites/${movieId}`, {
@@ -34,8 +34,8 @@ export class FavoritesService {
   }
 
   /**
-   * List favorites for current logged user
-   * GET /favorites
+   List favorites for current logged user
+   GET /favorites
    */
   list(): Observable<Movie[]> {
     return this.http.get<Movie[]>(`${this.baseUrl}/favorites`, {

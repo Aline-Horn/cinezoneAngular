@@ -8,7 +8,7 @@ export const adminGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   return auth.profile().pipe(
-    tap((user) => (auth.user = user)), // garante cache atualizado
+    tap((user) => (auth.user = user)), //s’assurer que le cache est à jour
     map((user) => {
       if (user.role === 'admin') return true;
       router.navigate(['/movies']);

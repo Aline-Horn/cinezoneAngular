@@ -73,9 +73,9 @@ export class MovieDetail {
       next: (movie) => {
         this.movie = movie;
         this.loading = false;
-        // IMPORTANT: carrega os comentários junto com o filme
+        // IMPORTANT: charge les commentaires avec le film
         this.loadComments(id);
-        // Carrega estado de favorito (somente user logado)
+        // Charge l’état de favori (uniquement pour l’utilisateur connecté)
         if (this.authService.user?.role === 'user') {
           this.loadFavoriteState();
         } else {
@@ -115,7 +115,7 @@ export class MovieDetail {
         this.isFavorite = favs.some((m) => m.id === this.movie!.id);
       },
       error: () => {
-        // se falhar, não bloqueia a página
+        // en cas d’échec, ne bloque pas la page
         this.isFavorite = false;
       },
     });
@@ -143,10 +143,9 @@ export class MovieDetail {
     });
   }
 
-  // Selecionar estrelas
-  // Selecionar estrelas
+  // Sélectionner des étoiles
   setRating(value: number): void {
-    if (this.ratingLocked) return; // bloqueia nova avaliação
+    if (this.ratingLocked) return; // bloque une nouvelle évaluation
     this.userRating = value;
   }
 
@@ -183,14 +182,14 @@ export class MovieDetail {
       return;
     }
 
-    // 1) Se tem rating, salva rating (MySQL)
+    // S’il y a une note, enregistre la note (MySQL)
     const saveRating =
       hasRating && !this.ratingLocked ? this.moviesService.rateMovie(movieId, rating) : null;
 
-    // 2) Se tem comentário, salva comentário (Mongo)
+    // S’il y a un commentaire, enregistre le commentaire (MongoDB)
     const saveComment = hasComment ? this.moviesService.addComment(movieId, comment) : null;
 
-    // Submit apenas comentario
+    // Submit seulement commentaire
     const submitOnlyComment = () => {
       if (!saveComment) return;
 
@@ -207,7 +206,7 @@ export class MovieDetail {
       });
     };
 
-    // Executa rating primeiro (se existir), depois comment (se existir)
+    // Exécute d’abord la note (si elle existe), puis le commentaire (si présent)
     const afterRating = () => {
       if (saveComment) {
         saveComment.subscribe({
@@ -250,7 +249,7 @@ export class MovieDetail {
             this.hasRatedThisMovie = true;
             this.ratingLocked = true;
 
-            // só mostra se ele realmente tentou enviar rating
+            // n’affiche que s’il a réellement tenté d’envoyer une note
             if (hasRating) this.toastr.info('You have already rated this movie.');
 
             submitOnlyComment();
